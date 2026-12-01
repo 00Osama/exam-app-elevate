@@ -1,4 +1,5 @@
 import 'package:exam_app_elevate/config/di/di.dart';
+import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/theme/app_colors.dart';
 import 'package:exam_app_elevate/core/widgets/error_view.dart';
@@ -27,9 +28,8 @@ class ExploreView extends StatelessWidget {
               children: [
                 Text(
                   AppStrings.survey,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: AppColors.primary,
-                      ),
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(color: AppColors.primary),
                 ),
                 const SizedBox(height: 16),
 
@@ -66,18 +66,16 @@ class ExploreView extends StatelessWidget {
                       if (subjectsState.errMsg != null) {
                         return ErrorView(
                           message: subjectsState.errMsg!,
-                          onRetry: () => context
-                              .read<ExamViewModel>()
-                              .onEvent(GetAllSubjectsEvent()),
+                          onRetry: () => context.read<ExamViewModel>().onEvent(
+                            GetAllSubjectsEvent(),
+                          ),
                         );
                       }
 
                       // Still loading, or the request did not start yet
                       if (subjectsState.isLoading ||
                           subjectsState.data == null) {
-                        return const Center(
-                          child: CircularProgressIndicator(),
-                        );
+                        return const Center(child: CircularProgressIndicator());
                       }
 
                       final subjects = subjectsState.data!;
@@ -92,9 +90,11 @@ class ExploreView extends StatelessWidget {
                           return SubjectCard(
                             name: subject.name,
                             iconUrl: subject.icon,
-                            onTap: () {
-                              // TODO: go to language screen
-                            },
+                            onTap: () => Navigator.pushNamed(
+                              context,
+                              AppRoutes.subjectExams,
+                              arguments: subject.id,
+                            ),
                           );
                         },
                       );

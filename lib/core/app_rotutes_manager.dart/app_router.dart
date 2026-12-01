@@ -1,5 +1,6 @@
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/features/default_navigation_screen.dart';
+import 'package:exam_app_elevate/features/exam/presentation/view/subjects_exams_view.dart';
 import 'package:exam_app_elevate/features/home/home_view.dart';
 import 'package:exam_app_elevate/features/auth/login/presentation/view/sign_in_view.dart';
 import 'package:exam_app_elevate/features/auth/sign_up/presentation/view/sign_up_view.dart';
@@ -17,6 +18,11 @@ abstract class AppRouter {
         return MaterialPageRoute(builder: (_) => const SignUpView());
       case AppRoutes.home:
         return MaterialPageRoute(builder: (_) => const HomeView());
+      case AppRoutes.subjectExams:
+        final String subjectId = settings.arguments as String;
+        return MaterialPageRoute(
+          builder: (_) => SubjectExamsView(subjectId: subjectId),
+        );
       default:
         return MaterialPageRoute(builder: (_) => const DefaultView());
     }
