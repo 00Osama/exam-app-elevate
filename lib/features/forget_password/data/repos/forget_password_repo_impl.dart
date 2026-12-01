@@ -1,37 +1,29 @@
-import 'package:exam_app_elevate/Config/BaseResponse/base_response.dart';
-import 'package:exam_app_elevate/features/forget_password/data/data_source/interface/remote/remote_data_source.dart';
+import 'package:exam_app_elevate/config/BaseResponse/base_response.dart';
+import 'package:exam_app_elevate/features/forget_password/data/data_source/implement/remote/remote_data_source_impl_prod.dart';
 import 'package:exam_app_elevate/features/forget_password/domain/repos/forget_password_repo.dart';
 import 'package:injectable/injectable.dart';
 
-@LazySingleton(as: ForgetPasswordRepository)
-class ForgetPasswordRepoImpl implements ForgetPasswordRepository {
-  final RemoteDataSource remoteDataSource;
+@LazySingleton(as: ForgetPasswordRepo)
+class ForgetPasswordRepoImpl implements ForgetPasswordRepo {
+  final ForgetPasswordRemoteDataSourceImpl remoteDataSource;
 
-  ForgetPasswordRepoImpl(this.remoteDataSource);
+  ForgetPasswordRepoImpl(@Named('test') this.remoteDataSource);
 
   @override
   Future<BaseResponse<void>> sendEmailForResetPassword(String email) async {
     final response = await remoteDataSource.sendEmailForResetPassword(email);
-    switch (response) {
-      case SuccessBaseResponse<void>():
-        return SuccessBaseResponse<void>(data: null);
-      case ErrorBaseResponse<void>():
-        return ErrorBaseResponse<void>.fromErrorMsg(
-          response.toString(),
-        );
-    }
+    return response;
+  }
+
+  @override
+  Future<BaseResponse<void>> verifyOTP(String code) async {
+    final response = await remoteDataSource.verifyOTP(code);
+    return response;
   }
 
   @override
   Future<BaseResponse<void>> resetPassword(String password) async {
     final response = await remoteDataSource.resetPassword(password);
-    switch (response) {
-      case SuccessBaseResponse<void>():
-        return SuccessBaseResponse<void>(data: null);
-      case ErrorBaseResponse<void>():
-        return ErrorBaseResponse<void>.fromErrorMsg(
-          response.toString(),
-        );
-    }
+    return response;
   }
 }

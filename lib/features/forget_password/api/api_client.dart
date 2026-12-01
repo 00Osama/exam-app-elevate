@@ -14,6 +14,9 @@ abstract class AuthApiClient {
   @POST(AppEndPoints.forgotPassword)
   Future<void> sendEmailForResetPassword(String email);
 
+  @POST(AppEndPoints.verifyResetCode)
+  Future<void> verifyOTP(String code);
+
   @POST(AppEndPoints.resetPassword)
   Future<void> resetPassword(String password);
 }
