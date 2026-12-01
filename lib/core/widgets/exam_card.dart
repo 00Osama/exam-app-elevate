@@ -1,4 +1,5 @@
-// ignore: deprecated_member_use
+import 'package:exam_app_elevate/core/constants/app_strings.dart';
+import 'package:exam_app_elevate/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -6,17 +7,16 @@ enum ExamCardType { selection, result }
 
 class ExamCard extends StatelessWidget {
   final ExamCardType type;
-
   final String image;
 
-  // choose exam level
+  // Choose exam level
   final String level;
   final int questionCount;
   final int duration;
   final double? fromMark;
   final double? toMark;
 
-  // exam result
+  // Exam result
   final int? correctAnswers;
   final int? timeTaken;
 
@@ -25,10 +25,10 @@ class ExamCard extends StatelessWidget {
   const ExamCard({
     super.key,
     required this.type,
+    required this.image,
     required this.level,
     required this.questionCount,
     required this.duration,
-    required this.image,
     this.fromMark,
     this.toMark,
     this.correctAnswers,
@@ -40,11 +40,11 @@ class ExamCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final ThemeData theme = Theme.of(context);
 
     return Card(
       elevation: 3,
-      shadowColor: Colors.black12,
+      shadowColor: AppColors.shadow,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         onTap: onTap,
@@ -59,9 +59,7 @@ class ExamCard extends StatelessWidget {
                 height: 76,
                 fit: BoxFit.contain,
               ),
-
               const SizedBox(width: 12),
-
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,37 +73,34 @@ class ExamCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '$duration Minutes',
+                          '$duration ${AppStrings.minutes}',
                           style: theme.textTheme.bodySmall?.copyWith(
-                            color: Colors.blue,
+                            color: AppColors.primary,
                           ),
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 4),
-
                     Text(
-                      '$questionCount Questions',
+                      '$questionCount ${AppStrings.question}',
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: Colors.grey,
+                        color: AppColors.grey,
                       ),
                     ),
-
                     const SizedBox(height: 8),
-
                     if (isResult)
                       Text(
-                        '$correctAnswers corrected answers in $timeTaken min.',
+                        '$correctAnswers ${AppStrings.correctAnswersIn} '
+                        '$timeTaken ${AppStrings.min}',
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: Colors.blue,
+                          color: AppColors.primary,
                           fontWeight: FontWeight.w600,
                         ),
                       )
                     else
                       Text(
-                        'From: ${fromMark?.toStringAsFixed(2)}   '
-                        'To: ${toMark?.toStringAsFixed(2)}',
+                        '${AppStrings.from}${fromMark?.toStringAsFixed(2)}   '
+                        '${AppStrings.to}${toMark?.toStringAsFixed(2)}',
                         style: theme.textTheme.bodyMedium,
                       ),
                   ],

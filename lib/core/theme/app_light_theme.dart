@@ -113,8 +113,34 @@ final ThemeData lightTheme = ThemeData(
       fontWeight: FontWeight.w500,
       color: AppColors.black,
     ),
+    titleMedium: TextStyle(
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      color: AppColors.black,
+    ),
     bodyLarge: TextStyle(fontSize: 16, color: AppColors.black),
     bodyMedium: TextStyle(fontSize: 14, color: AppColors.black),
     bodySmall: TextStyle(fontSize: 13, color: AppColors.black),
   ),
+
+  navigationBarTheme: NavigationBarThemeData(
+  backgroundColor: AppColors.background,
+  indicatorColor: AppColors.primary.withValues(alpha: 0.15),
+  elevation: 0,
+  iconTheme: WidgetStateProperty.resolveWith(
+    (states) => IconThemeData(
+      color: states.contains(WidgetState.selected)
+          ? AppColors.primary
+          : AppColors.grey,
+    ),
+  ),
+  labelTextStyle: WidgetStateProperty.resolveWith(
+    (states) => TextStyle(
+      fontSize: 12,
+      color: states.contains(WidgetState.selected)
+          ? AppColors.primary
+          : AppColors.grey,
+    ),
+  ),
+),
 );

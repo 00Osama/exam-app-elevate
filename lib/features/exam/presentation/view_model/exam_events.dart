@@ -1,5 +1,3 @@
 sealed class ExamEvents {}
 
-class ExamEvent extends ExamEvents{
-
-}
+class GetAllSubjectsEvent extends ExamEvents {}

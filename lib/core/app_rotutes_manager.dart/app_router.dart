@@ -3,11 +3,14 @@ import 'package:exam_app_elevate/features/default_navigation_screen.dart';
 import 'package:exam_app_elevate/features/home/home_view.dart';
 import 'package:exam_app_elevate/features/auth/login/presentation/view/sign_in_view.dart';
 import 'package:exam_app_elevate/features/auth/sign_up/presentation/view/sign_up_view.dart';
+import 'package:exam_app_elevate/features/splash/spash_view.dart';
 import 'package:flutter/material.dart';
 
 abstract class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case AppRoutes.splash:
+        return MaterialPageRoute(builder: (_) => const SplashView());
       case AppRoutes.signIn:
         return MaterialPageRoute(builder: (_) => const SignInView());
       case AppRoutes.signUp:

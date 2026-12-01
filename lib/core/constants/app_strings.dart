@@ -33,4 +33,25 @@ static const String accountCreated = 'Account created successfully';
   static const String phoneRequired = 'Phone is required';
   static const String phoneNotValid = 'Phone number is not valid';
   static const String passwordsNotMatch = 'Passwords do not match';
+
+  // Exam card
+static const String minutes = 'Minutes';
+static const String min = 'min.';
+static const String question = 'Question';
+static const String from = 'From: ';
+static const String to = 'To: ';
+static const String correctAnswersIn = 'corrected answers in';
+
+// Bottom navigation
+static const String explore = 'Explore';
+static const String result = 'Result';
+static const String profile = 'Profile';
+
+// Error view
+static const String retry = 'Retry';
+
+// Explore
+static const String survey = 'Survey';
+static const String search = 'Search';
+static const String browseBySubject = 'Browse by subject';
 }
