@@ -1,6 +1,8 @@
 import 'package:exam_app_elevate/config/base_response/base_response.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/subject_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/use_cases/get_all_subjects_use_case.dart';
+import 'package:exam_app_elevate/features/exam/domain/use_cases/get_exams_on_subject.dart';
 import 'package:exam_app_elevate/features/exam/domain/use_cases/get_subject_by_id_use_case.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_events.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_states.dart';
@@ -11,14 +13,20 @@ import 'package:injectable/injectable.dart';
 class ExamViewModel extends Cubit<ExamState> {
   final GetAllSubjectsUseCase _allSubjectsUseCase;
   final GetSbjectByIdUseCase _getSubjectByIdUseCase;
-  ExamViewModel(this._allSubjectsUseCase, this._getSubjectByIdUseCase)
-    : super(const ExamState());
+  final GetExamsOnSubjectUseCase _examsOnSubjectUseCase;
+  ExamViewModel(
+    this._allSubjectsUseCase,
+    this._getSubjectByIdUseCase,
+    this._examsOnSubjectUseCase,
+  ) : super(const ExamState());
   void onEvent(ExamEvents event) {
     switch (event) {
       case GetAllSubjectsEvent():
         _getAllSubjects();
       case GetSubjectsByIdEvent():
-      _getSubjectById(event.id);
+        _getSubjectById(event.id);
+      case GetExamsOnSubjectEvent():
+        _getExamsOnSubject(event.subjectId);
     }
   }
 
@@ -84,6 +92,39 @@ class ExamViewModel extends Cubit<ExamState> {
         emit(
           state.copyWith(
             subjectByIdState: state.subjectByIdState.copyWith(
+              isLoading: false,
+              errMsg: apiResult.errMessage,
+            ),
+          ),
+        );
+    }
+  }
+
+  Future<void> _getExamsOnSubject(String subjectId) async {
+    emit(
+      state.copyWith(
+        examOnSubjectState: state.examsOnSubjectState.copyWith(isLoading: true),
+      ),
+    );
+    final BaseResponse<List<ExamEntity>> apiResult =
+        await _examsOnSubjectUseCase(subjectId);
+
+    if (isClosed) return;
+
+    switch (apiResult) {
+      case SuccessBaseResponse<List<ExamEntity>>():
+        emit(
+          state.copyWith(
+            examOnSubjectState: state.examsOnSubjectState.copyWith(
+              isLoading: false,
+              data: apiResult.data,
+            ),
+          ),
+        );
+      case ErrorBaseResponse<List<ExamEntity>>():
+        emit(
+          state.copyWith(
+            examOnSubjectState: state.examsOnSubjectState.copyWith(
               isLoading: false,
               errMsg: apiResult.errMessage,
             ),

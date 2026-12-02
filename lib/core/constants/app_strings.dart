@@ -38,8 +38,6 @@ static const String accountCreated = 'Account created successfully';
 static const String minutes = 'Minutes';
 static const String min = 'min.';
 static const String question = 'Question';
-static const String from = 'From: ';
-static const String to = 'To: ';
 static const String correctAnswersIn = 'corrected answers in';
 
 // Bottom navigation
@@ -49,6 +47,8 @@ static const String profile = 'Profile';
 
 // Error view
 static const String retry = 'Retry';
+// Empty view 
+static const String noDataFound = 'No data found';
 
 // Explore
 static const String survey = 'Survey';

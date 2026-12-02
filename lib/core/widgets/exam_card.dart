@@ -1,7 +1,6 @@
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 enum ExamCardType { selection, result }
 
@@ -13,8 +12,6 @@ class ExamCard extends StatelessWidget {
   final String level;
   final int questionCount;
   final int duration;
-  final double? fromMark;
-  final double? toMark;
 
   // Exam result
   final int? correctAnswers;
@@ -29,8 +26,6 @@ class ExamCard extends StatelessWidget {
     required this.level,
     required this.questionCount,
     required this.duration,
-    this.fromMark,
-    this.toMark,
     this.correctAnswers,
     this.timeTaken,
     this.onTap,
@@ -53,12 +48,7 @@ class ExamCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              SvgPicture.asset(
-                image,
-                width: 76,
-                height: 76,
-                fit: BoxFit.contain,
-              ),
+              Image.asset(image, width: 76, height: 76, fit: BoxFit.contain),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -97,12 +87,6 @@ class ExamCard extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       )
-                    else
-                      Text(
-                        '${AppStrings.from}${fromMark?.toStringAsFixed(2)}   '
-                        '${AppStrings.to}${toMark?.toStringAsFixed(2)}',
-                        style: theme.textTheme.bodyMedium,
-                      ),
                   ],
                 ),
               ),

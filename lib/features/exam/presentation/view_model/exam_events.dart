@@ -6,3 +6,8 @@ class GetSubjectsByIdEvent extends ExamEvents {
 
   GetSubjectsByIdEvent(this.id);
 }
+class GetExamsOnSubjectEvent extends ExamEvents{
+  final String subjectId;
+
+  GetExamsOnSubjectEvent(this.subjectId);
+}
