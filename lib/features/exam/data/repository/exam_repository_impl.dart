@@ -1,7 +1,9 @@
 import 'package:exam_app_elevate/config/base_response/base_response.dart';
 import 'package:exam_app_elevate/features/exam/data/data_sources/remote/exam_remote_data_source.dart';
+import 'package:exam_app_elevate/features/exam/data/models/exams_on_subject_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_by_id_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_response.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/subject_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/repository/exam_repository.dart';
 import 'package:injectable/injectable.dart';
@@ -44,6 +46,26 @@ class ExamRepositoryImpl implements ExamRepository {
         return SuccessBaseResponse<SubjectEntity>(data: subjectEntity);
       case ErrorBaseResponse<SubjectByIdResponse>():
         return ErrorBaseResponse<SubjectEntity>.fromErrorMsg(
+          response.errMessage,
+        );
+    }
+  }
+
+  @override
+  Future<BaseResponse<List<ExamEntity>>> getExamsOnSubject(
+    String subjectId,
+  ) async {
+    final BaseResponse<ExamsOnSubjectResponse> response =
+        await _examRemoteDataSource.getExamsOnSubject(subjectId);
+
+    switch (response) {
+      case SuccessBaseResponse<ExamsOnSubjectResponse>():
+        List<ExamEntity> examsEntity =
+            response.data.exams?.map((exams) => exams.toDomain()).toList() ??
+            [];
+        return SuccessBaseResponse<List<ExamEntity>>(data: examsEntity);
+      case ErrorBaseResponse<ExamsOnSubjectResponse>():
+        return ErrorBaseResponse<List<ExamEntity>>.fromErrorMsg(
           response.errMessage,
         );
     }
