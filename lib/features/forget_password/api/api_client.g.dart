@@ -11,8 +11,8 @@ part of 'api_client.dart';
 // ignore_for_file: type=lint
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter,avoid_unused_constructor_parameters,unreachable_from_main,avoid_redundant_argument_values
 
-class _AuthApiClient implements AuthApiClient {
-  _AuthApiClient(this._dio, {this.baseUrl, this.errorLogger});
+class _ForgetPasswordApiClient implements ForgetPasswordApiClient {
+  _ForgetPasswordApiClient(this._dio, {this.baseUrl, this.errorLogger});
 
   final Dio _dio;
 
@@ -30,7 +30,7 @@ class _AuthApiClient implements AuthApiClient {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '',
+            'auth/forgotPassword',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -49,7 +49,7 @@ class _AuthApiClient implements AuthApiClient {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '',
+            'auth/verifyResetCode',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -68,7 +68,7 @@ class _AuthApiClient implements AuthApiClient {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '',
+            'auth/resetPassword',
             queryParameters: queryParameters,
             data: _data,
           )

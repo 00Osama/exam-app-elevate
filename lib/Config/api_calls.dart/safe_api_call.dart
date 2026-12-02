@@ -1,5 +1,5 @@
 // Runs any API call and returns success or error without repeating try-catch
-import 'package:exam_app_elevate/config/BaseResponse/base_response.dart';
+import 'package:exam_app_elevate/Config/base_response/base_response.dart';
 
 Future<BaseResponse<T>> safeApiCall<T>(Future<T> Function() apiCall) async {
   try {

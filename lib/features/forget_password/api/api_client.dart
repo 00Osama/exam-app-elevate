@@ -7,9 +7,9 @@ part 'api_client.g.dart';
 
 @RestApi()
 @lazySingleton
-abstract class AuthApiClient {
+abstract class ForgetPasswordApiClient {
   @factoryMethod
-  factory AuthApiClient(Dio dio) = _AuthApiClient;
+  factory ForgetPasswordApiClient(Dio dio) = _ForgetPasswordApiClient;
 
   @POST(AppEndPoints.forgotPassword)
   Future<void> sendEmailForResetPassword(String email);

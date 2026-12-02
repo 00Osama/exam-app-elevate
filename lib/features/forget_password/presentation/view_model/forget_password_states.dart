@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/Config/Base%20State/base_state.dart';
+import 'package:exam_app_elevate/Config/base_state/base_state.dart';
 
 class ForgetPasswordState {
   final BaseState<void> state;

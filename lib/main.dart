@@ -1,8 +1,9 @@
 import 'package:exam_app_elevate/config/di/di.dart';
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_router.dart';
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
-import 'package:exam_app_elevate/core/theme/app_light_theme.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:exam_app_elevate/core/theme/app_theme.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: lightTheme,
+      theme: appTheme,
       initialRoute: AppRoutes.splash,
       onGenerateRoute: AppRouter.generateRoute,
     );
