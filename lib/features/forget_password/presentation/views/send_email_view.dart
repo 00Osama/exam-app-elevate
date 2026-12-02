@@ -1,13 +1,13 @@
 // ignore: deprecated_member_use
-import 'package:exam_app_elevate/Config/Di/di.dart';
-import 'package:exam_app_elevate/core/extensions/email_extension.dart';
+import 'package:exam_app_elevate/config/di/di.dart';
 import 'package:exam_app_elevate/core/extensions/view_width_and_heigth.dart';
 import 'package:exam_app_elevate/core/widgets/back_button.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_states.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_view_model.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/views/verification_code_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:exam_app_elevate/core/utils/validators.dart';
 
 class ForgetPasswordView extends StatefulWidget {
   const ForgetPasswordView({super.key});
@@ -125,8 +125,9 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
   void _continue(BuildContext context) {
     final email = emailController.text.trim();
 
-    if (!email.isValidEmail) {
-      setState(() => emailError = 'This Email is not valid');
+    final validationError = AppValidators.email(email);
+    if (validationError != null) {
+      setState(() => emailError = validationError);
       return;
     }
 
