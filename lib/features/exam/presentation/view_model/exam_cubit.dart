@@ -18,7 +18,9 @@ class ExamViewModel extends Cubit<ExamState> {
       case GetAllSubjectsEvent():
         _getAllSubjects();
       case GetSubjectsByIdEvent():
-      _getSubjectById(event.id);
+        _getSubjectById(event.id);
+      case SearchSubjectsEvent():
+        emit(state.copyWith(searchQuery: event.query.trim()));
     }
   }
 
