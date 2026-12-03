@@ -2,7 +2,7 @@ import 'package:exam_app_elevate/config/di/di.dart';
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/features/auth/login/domain/use_cases/is_logged_in_use_case.dart';
 import 'package:exam_app_elevate/gen/assets.gen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -58,6 +58,7 @@ class _SplashViewState extends State<SplashView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: Center(
         child: FadeTransition(
           opacity: _fadeAnimation,

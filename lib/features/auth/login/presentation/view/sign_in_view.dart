@@ -137,7 +137,10 @@ class _SignInViewState extends State<SignInView> {
                         const Spacer(),
                         TextButton(
                           onPressed: () {
-                            // TODO: go to forget password
+                            Navigator.pushNamed(
+                              context,
+                              AppRoutes.forgetPassword,
+                            );
                           },
                           child: const Text(AppStrings.forgetPassword),
                         ),

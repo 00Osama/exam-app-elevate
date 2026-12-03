@@ -3,17 +3,30 @@ import 'package:exam_app_elevate/features/default_navigation_screen.dart';
 import 'package:exam_app_elevate/features/home/home_view.dart';
 import 'package:exam_app_elevate/features/auth/login/presentation/view/sign_in_view.dart';
 import 'package:exam_app_elevate/features/auth/sign_up/presentation/view/sign_up_view.dart';
+import 'package:exam_app_elevate/features/forget_password/presentation/views/reset_password_view.dart';
+import 'package:exam_app_elevate/features/forget_password/presentation/views/forget_password_view.dart';
+import 'package:exam_app_elevate/features/forget_password/presentation/views/verification_code_view.dart';
+import 'package:exam_app_elevate/features/splash/spash_view.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 abstract class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case AppRoutes.splash:
+        return MaterialPageRoute(builder: (_) => const SplashView());
       case AppRoutes.signIn:
         return MaterialPageRoute(builder: (_) => const SignInView());
       case AppRoutes.signUp:
         return MaterialPageRoute(builder: (_) => const SignUpView());
       case AppRoutes.home:
         return MaterialPageRoute(builder: (_) => const HomeView());
+      case AppRoutes.forgetPassword:
+        return MaterialPageRoute(builder: (_) => const ForgetPasswordView());
+      case AppRoutes.verificationCode:
+        return MaterialPageRoute(builder: (_) => const VerificationCodeView());
+      case AppRoutes.resetPassword:
+        return MaterialPageRoute(builder: (_) => const ResetPasswordView());
       default:
         return MaterialPageRoute(builder: (_) => const DefaultView());
     }
