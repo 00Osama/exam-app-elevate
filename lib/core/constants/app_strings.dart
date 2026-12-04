@@ -47,9 +47,9 @@ static const String profile = 'Profile';
 
 // Error view
 static const String retry = 'Retry';
-// Empty view 
+// Empty view
 static const String noDataFound = 'No data found';
-
+static const String noSearchResults = 'No results found';
 // Explore
 static const String survey = 'Survey';
 static const String search = 'Search';

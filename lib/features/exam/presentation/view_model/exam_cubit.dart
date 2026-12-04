@@ -24,7 +24,9 @@ class ExamViewModel extends Cubit<ExamState> {
       case GetAllSubjectsEvent():
         _getAllSubjects();
       case GetSubjectsByIdEvent():
-        _getSubjectById(event.id);
+          _getSubjectById(event.id);
+      case SearchSubjectsEvent():
+        emit(state.copyWith(searchQuery: event.query.trim()));
       case GetExamsOnSubjectEvent():
         _getExamsOnSubject(event.subjectId);
     }
@@ -103,7 +105,7 @@ class ExamViewModel extends Cubit<ExamState> {
   Future<void> _getExamsOnSubject(String subjectId) async {
     emit(
       state.copyWith(
-        examOnSubjectState: state.examsOnSubjectState.copyWith(isLoading: true),
+        examsOnSubjectState: state.examsOnSubjectState.copyWith(isLoading: true),
       ),
     );
     final BaseResponse<List<ExamEntity>> apiResult =
@@ -115,7 +117,7 @@ class ExamViewModel extends Cubit<ExamState> {
       case SuccessBaseResponse<List<ExamEntity>>():
         emit(
           state.copyWith(
-            examOnSubjectState: state.examsOnSubjectState.copyWith(
+            examsOnSubjectState: state.examsOnSubjectState.copyWith(
               isLoading: false,
               data: apiResult.data,
             ),
@@ -124,7 +126,7 @@ class ExamViewModel extends Cubit<ExamState> {
       case ErrorBaseResponse<List<ExamEntity>>():
         emit(
           state.copyWith(
-            examOnSubjectState: state.examsOnSubjectState.copyWith(
+            examsOnSubjectState: state.examsOnSubjectState.copyWith(
               isLoading: false,
               errMsg: apiResult.errMessage,
             ),
