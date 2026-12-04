@@ -1,4 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:exam_app_elevate/core/constants/app_end_points.dart';
+import 'package:exam_app_elevate/features/exam/data/models/subject_by_id_response.dart';
+import 'package:exam_app_elevate/features/exam/data/models/subject_response.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -10,5 +13,11 @@ abstract class ExamApiClient {
   // injectable uses this factory and resolves Dio from GetIt
   @factoryMethod
   factory ExamApiClient(Dio dio) = _ExamApiClient;
+
+@GET(AppEndPoints.subjects)
+Future<SubjectsResponse> getAllSubjects();
+
+@GET(AppEndPoints.singleSubject)
+Future<SubjectByIdResponse> getSubjectById(@Path('id') String id);
 
 }

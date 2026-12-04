@@ -21,8 +21,13 @@ class AppEndPoints {
   static const String verifyResetCode = "$_auth/verifyResetCode";
   static const String resetPassword = "$_auth/resetPassword";
 
-  // Subjects / Exams / Questions
-  static const String subjects = _subjects;
+// Subjects
+static const String subjects = _subjects;
+static const String singleSubject = "$_subjects/{id}";
+
+
+
+  /// Exams / Questions
   static const String exams = _exams;
   static const String questions = _questions;
 }
