@@ -108,7 +108,7 @@ class ExploreView extends StatelessWidget {
                               onTap: () => Navigator.pushNamed(
                                 context,
                                 AppRoutes.subjectExams,
-                                arguments: subject.id,
+                                arguments: subject,
                               ),
                             );
                           },
