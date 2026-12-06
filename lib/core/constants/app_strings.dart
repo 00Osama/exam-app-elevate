@@ -54,4 +54,13 @@ static const String noSearchResults = 'No results found';
 static const String survey = 'Survey';
 static const String search = 'Search';
 static const String browseBySubject = 'Browse by subject';
+// Start exam
+static const String instructions = 'Instructions';
+static const String start = 'Start';
+static const List<String> examInstructions = [
+  'Read each question carefully before you answer.',
+  'You can not go back to a question after you answer it.',
+  'The exam ends when the time is over.',
+];
+static const String bullet = '\u2022';
 }
