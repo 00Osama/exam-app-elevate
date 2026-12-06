@@ -60,7 +60,7 @@ class ExploreView extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
 
-                  // Only the list rebuilds when the subjects state changes
+                  // Only the list rebuilds when the subjects or search change
                   Expanded(
                     child: BlocBuilder<ExploreViewModel, ExamState>(
                       buildWhen: (previous, current) =>
@@ -95,6 +95,7 @@ class ExploreView extends StatelessWidget {
                                 : AppStrings.noSearchResults,
                           );
                         }
+
                         return ListView.separated(
                           itemCount: subjects.length,
                           separatorBuilder: (context, index) =>

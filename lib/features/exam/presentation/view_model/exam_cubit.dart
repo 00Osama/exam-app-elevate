@@ -5,6 +5,7 @@ import 'package:injectable/injectable.dart';
 @injectable
 class ExamViewModel extends Cubit<ExamState> {
 
-  ExamViewModel() : super(const ExamState());
+  ExamViewModel()
+    : super(const ExamState());
  
-}
+  }
