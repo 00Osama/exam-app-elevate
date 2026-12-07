@@ -4,4 +4,5 @@ abstract class AppRoutes {
   static const String signUp = '/sign-up';
   static const String home = '/home';
   static const String subjectExams = '/subject-exams';
+  static const String startExam ='/start-exam';
 }

@@ -8,3 +8,9 @@ class SearchSubjectsEvent extends ExamEvents {
 
   SearchSubjectsEvent(this.query);
 }
+
+class GetExamsOnSubjectEvent extends ExamEvents {
+  final String subjectId;
+
+  GetExamsOnSubjectEvent(this.subjectId);
+}

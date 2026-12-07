@@ -38,8 +38,6 @@ static const String accountCreated = 'Account created successfully';
 static const String minutes = 'Minutes';
 static const String min = 'min.';
 static const String question = 'Question';
-static const String from = 'From: ';
-static const String to = 'To: ';
 static const String correctAnswersIn = 'corrected answers in';
 
 // Bottom navigation
@@ -56,4 +54,13 @@ static const String noSearchResults = 'No results found';
 static const String survey = 'Survey';
 static const String search = 'Search';
 static const String browseBySubject = 'Browse by subject';
+// Start exam
+static const String instructions = 'Instructions';
+static const String start = 'Start';
+static const List<String> examInstructions = [
+  'Read each question carefully before you answer.',
+  'You can not go to the next question before you answer the current one.',
+  'The exam ends when the time is over.',
+];
+static const String bullet = '\u2022';
 }
