@@ -4,17 +4,17 @@ import 'package:exam_app_elevate/features/exam/domain/entity/subject_entity.dart
 import 'package:exam_app_elevate/features/exam/domain/use_cases/get_all_subjects_use_case.dart';
 import 'package:exam_app_elevate/features/exam/domain/use_cases/get_exams_on_subject.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_events.dart';
-import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_states.dart';
+import 'package:exam_app_elevate/features/exam/presentation/view_model/explore_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
-class ExploreViewModel extends Cubit<ExamState> {
+class ExploreViewModel extends Cubit<ExploreState> {
   final GetAllSubjectsUseCase _allSubjectsUseCase;
   final GetExamsOnSubjectUseCase _examsOnSubjectUseCase;
 
   ExploreViewModel(this._allSubjectsUseCase, this._examsOnSubjectUseCase)
-      : super(const ExamState());
+      : super(const ExploreState());
 
   // The only entry point for the view
   void onEvent(ExamEvents event) {
