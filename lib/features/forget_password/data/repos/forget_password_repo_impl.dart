@@ -1,13 +1,14 @@
 import 'package:exam_app_elevate/Config/base_response/base_response.dart';
+import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/features/forget_password/data/data_source/interface/remote/remote_data_source.dart';
 import 'package:exam_app_elevate/features/forget_password/domain/repos/forget_password_repo.dart';
 import 'package:injectable/injectable.dart';
 
-@LazySingleton(as: ForgetPasswordRepo)
+@Injectable(as: ForgetPasswordRepo)
 class ForgetPasswordRepoImpl implements ForgetPasswordRepo {
   final ForgetPasswordRemoteDataSource remoteDataSource;
 
-  ForgetPasswordRepoImpl(@Named('test') this.remoteDataSource);
+  ForgetPasswordRepoImpl(@Named(AppStrings.test) this.remoteDataSource);
 
   @override
   Future<BaseResponse<void>> sendEmailForResetPassword(String email) async {
@@ -22,8 +23,11 @@ class ForgetPasswordRepoImpl implements ForgetPasswordRepo {
   }
 
   @override
-  Future<BaseResponse<void>> resetPassword(String password) async {
-    final response = await remoteDataSource.resetPassword(password);
+  Future<BaseResponse<void>> resetPassword(
+    String email,
+    String password,
+  ) async {
+    final response = await remoteDataSource.resetPassword(email, password);
     return response;
   }
 }

@@ -1,9 +1,10 @@
 import 'package:exam_app_elevate/Config/base_response/base_response.dart';
+import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/features/forget_password/data/data_source/interface/remote/remote_data_source.dart';
 import 'package:injectable/injectable.dart';
 
-@Named('test')
-@LazySingleton(as: ForgetPasswordRemoteDataSource)
+@Named(AppStrings.test)
+@Injectable(as: ForgetPasswordRemoteDataSource)
 class ForgetPasswordRemoteDataSourceImpl
     implements ForgetPasswordRemoteDataSource {
   static const String _dummyEmail = 'test@gmail.com';
@@ -13,7 +14,7 @@ class ForgetPasswordRemoteDataSourceImpl
   Future<BaseResponse<void>> sendEmailForResetPassword(String email) async {
     await Future.delayed(const Duration(seconds: 2));
     if (email == _dummyEmail) {
-      return ErrorBaseResponse<void>(errorObj: Exception('Email not found'));
+      return ErrorBaseResponse<void>.fromErrorMsg(AppStrings.emailNotFound);
     }
 
     return SuccessBaseResponse<void>(data: null);
@@ -24,21 +25,22 @@ class ForgetPasswordRemoteDataSourceImpl
     await Future.delayed(const Duration(seconds: 2));
 
     if (code == _dummyOTP) {
-      return ErrorBaseResponse<void>(
-        errorObj: Exception('Invalid verification code'),
-      );
+      return ErrorBaseResponse<void>.fromErrorMsg(AppStrings.invalidOTP);
     }
 
     return SuccessBaseResponse<void>(data: null);
   }
 
   @override
-  Future<BaseResponse<void>> resetPassword(String password) async {
+  Future<BaseResponse<void>> resetPassword(
+    String email,
+    String password,
+  ) async {
     await Future.delayed(const Duration(seconds: 2));
 
     if (password.length < 6) {
-      return ErrorBaseResponse<void>(
-        errorObj: Exception('Password must be at least 6 characters'),
+      return ErrorBaseResponse<void>.fromErrorMsg(
+        AppStrings.passwordMustAtLeast,
       );
     }
 

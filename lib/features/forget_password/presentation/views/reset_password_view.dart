@@ -1,15 +1,17 @@
-import 'package:exam_app_elevate/Config/Di/di.dart';
+import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
-import 'package:exam_app_elevate/core/extensions/view_width_and_heigth.dart';
 import 'package:exam_app_elevate/core/widgets/back_button.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_states.dart';
+import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_intent.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_view_model.dart';
 import 'package:exam_app_elevate/core/utils/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ResetPasswordView extends StatefulWidget {
-  const ResetPasswordView({super.key});
+  const ResetPasswordView({super.key, required this.viewModel});
+
+  final ForgetPasswordViewModel viewModel;
 
   @override
   State<ResetPasswordView> createState() => _ResetPasswordViewState();
@@ -40,15 +42,17 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
           style: Theme.of(context).textTheme.bodyMedium,
         ),
       ),
-      body: BlocProvider(
-        create: (_) => getIt<ForgetPasswordViewModel>(),
+      body: BlocProvider.value(
+        value: widget.viewModel,
         child: BlocConsumer<ForgetPasswordViewModel, ForgetPasswordState>(
           listenWhen: (previous, current) =>
-              previous.state.isLoading && !current.state.isLoading,
+              previous.resetPasswordState.isLoading &&
+              !current.resetPasswordState.isLoading,
           listener: (context, state) {
-            if (state.state.errMsg != null) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(state.state.errMsg!)));
+            if (state.resetPasswordState.errMsg != null) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(state.resetPasswordState.errMsg!)),
+              );
               return;
             }
 
@@ -60,12 +64,11 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
               ),
             );
 
-            Navigator.pop(context);
-            Navigator.pop(context);
-            Navigator.pop(context);
+            Navigator.of(context)
+                .popUntil((route) => route.settings.name == AppRoutes.signIn);
           },
           builder: (context, state) {
-            final isLoading = state.state.isLoading;
+            final isLoading = state.resetPasswordState.isLoading;
 
             return SafeArea(
               child: SingleChildScrollView(
@@ -93,25 +96,29 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                           horizontal: 16,
                           vertical: 8,
                         ),
-                        child: TextFormField(
-                          controller: passwordController,
-                          obscureText: obscurePassword,
-                          enabled: !isLoading,
-                          validator: AppValidators.password,
-                          decoration: InputDecoration(
-                            labelText: AppStrings.newPassword,
-                            hintText: AppStrings.enterYourPassword,
-                            suffixIcon: IconButton(
-                              onPressed: () => setState(() {
-                                obscurePassword = !obscurePassword;
-                              }),
-                              icon: Icon(
-                                obscurePassword
-                                    ? Icons.visibility_off
-                                    : Icons.visibility,
+                        child: StatefulBuilder(
+                          builder: (context, setVisibilityState) {
+                            return TextFormField(
+                              controller: passwordController,
+                              obscureText: obscurePassword,
+                              enabled: !isLoading,
+                              validator: AppValidators.password,
+                              decoration: InputDecoration(
+                                labelText: AppStrings.newPassword,
+                                hintText: AppStrings.enterYourPassword,
+                                suffixIcon: IconButton(
+                                  onPressed: () => setVisibilityState(() {
+                                    obscurePassword = !obscurePassword;
+                                  }),
+                                  icon: Icon(
+                                    obscurePassword
+                                        ? Icons.visibility_off
+                                        : Icons.visibility,
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
+                            );
+                          },
                         ),
                       ),
                       const SizedBox(height: 20),
@@ -120,47 +127,57 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                           horizontal: 16,
                           vertical: 8,
                         ),
-                        child: TextFormField(
-                          controller: confirmPasswordController,
-                          obscureText: obscureConfirmation,
-                          enabled: !isLoading,
-                          textInputAction: TextInputAction.done,
-                          onFieldSubmitted: (_) => _submit(context),
-                          validator: (value) => AppValidators.confirmPassword(
-                            value,
-                            passwordController.text,
-                          ),
-                          decoration: InputDecoration(
-                            labelText: AppStrings.confirmPassword,
-                            hintText: AppStrings.confirmPasswordHint,
-                            suffixIcon: IconButton(
-                              onPressed: () => setState(() {
-                                obscureConfirmation = !obscureConfirmation;
-                              }),
-                              icon: Icon(
-                                obscureConfirmation
-                                    ? Icons.visibility_off
-                                    : Icons.visibility,
+                        child: StatefulBuilder(
+                          builder: (context, setVisibilityState) {
+                            return TextFormField(
+                              controller: confirmPasswordController,
+                              obscureText: obscureConfirmation,
+                              enabled: !isLoading,
+                              textInputAction: TextInputAction.done,
+                              onFieldSubmitted: (_) => _submit(context),
+                              validator: (value) =>
+                                  AppValidators.confirmPassword(
+                                    value,
+                                    passwordController.text,
+                                  ),
+                              decoration: InputDecoration(
+                                labelText: AppStrings.confirmPassword,
+                                hintText: AppStrings.confirmPasswordHint,
+                                suffixIcon: IconButton(
+                                  onPressed: () => setVisibilityState(() {
+                                    obscureConfirmation = !obscureConfirmation;
+                                  }),
+                                  icon: Icon(
+                                    obscureConfirmation
+                                        ? Icons.visibility_off
+                                        : Icons.visibility,
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
+                            );
+                          },
                         ),
                       ),
                       const SizedBox(height: 50),
-                      SizedBox(
-                        width: context.viewWidth * 0.9,
-                        child: ElevatedButton(
-                          onPressed: isLoading ? null : () => _submit(context),
-                          child: isLoading
-                              ? const SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : const Text(AppStrings.continueButton),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: SizedBox(
+                          width: double.infinity * 0.9,
+                          child: ElevatedButton(
+                            onPressed: isLoading
+                                ? null
+                                : () => _submit(context),
+                            child: isLoading
+                                ? const SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : const Text(AppStrings.continueButton),
+                          ),
                         ),
                       ),
                     ],
@@ -182,6 +199,8 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
     final password = passwordController.text;
 
     FocusScope.of(context).unfocus();
-    context.read<ForgetPasswordViewModel>().resetPassword(password);
+    context.read<ForgetPasswordViewModel>().handleIntent(
+      ResetPasswordIntent(password),
+    );
   }
 }

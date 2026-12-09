@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
+import 'package:exam_app_elevate/core/theme/app_colors.dart';
 
 /// A four-digit, single-field code input displayed as separate boxes.
 class VerificationCodeInput extends StatefulWidget {
@@ -34,7 +35,7 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
 
   @override
   Widget build(BuildContext context) {
-    const codeColor = Color(0xFF02369C);
+    const codeColor = AppColors.primary;
 
     return Semantics(
       label: AppStrings.verificationCodeLabel,
@@ -68,7 +69,7 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
                           border: Border.all(
                             color: isActive
                                 ? codeColor
-                                : const Color(0xFF9AA9C1),
+                                : AppColors.verificationBorder,
                             width: isActive ? 2 : 1,
                           ),
                           borderRadius: BorderRadius.circular(8),

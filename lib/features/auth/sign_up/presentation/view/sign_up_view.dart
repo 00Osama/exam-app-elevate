@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/config/di/di.dart';
+import 'package:exam_app_elevate/Config/Di/di.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/theme/app_colors.dart';
 import 'package:exam_app_elevate/core/utils/validators.dart';

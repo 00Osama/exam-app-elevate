@@ -31,7 +31,7 @@ class _SignUpApiClient implements SignUpApiClient {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '',
+            'auth/signup',
             queryParameters: queryParameters,
             data: _data,
           )

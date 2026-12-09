@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/config/base_response/base_response.dart';
+import 'package:exam_app_elevate/Config/base_response/base_response.dart';
 import 'package:exam_app_elevate/features/auth/entity/auth_entity.dart';
 import 'package:exam_app_elevate/features/auth/login/domain/repository/sign_in_reposatorie.dart';
 import 'package:injectable/injectable.dart';

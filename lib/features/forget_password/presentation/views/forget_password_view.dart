@@ -1,8 +1,9 @@
-import 'package:exam_app_elevate/config/di/di.dart';
+import 'package:exam_app_elevate/Config/Di/di.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/extensions/view_width_and_heigth.dart';
 import 'package:exam_app_elevate/core/widgets/back_button.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_states.dart';
+import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_intent.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,85 +39,111 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
       ),
       body: BlocProvider(
         create: (_) => getIt<ForgetPasswordViewModel>(),
-        child: BlocConsumer<ForgetPasswordViewModel, ForgetPasswordState>(
+        child: BlocListener<ForgetPasswordViewModel, ForgetPasswordState>(
           listenWhen: (previous, current) =>
-              previous.state.isLoading && !current.state.isLoading,
+              previous.sendEmailState.isLoading &&
+              !current.sendEmailState.isLoading,
           listener: (context, state) {
-            if (state.state.errMsg != null) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(state.state.errMsg!)));
+            if (state.sendEmailState.errMsg != null) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(state.sendEmailState.errMsg!)),
+              );
               return;
             }
-
+            // add email to state
             Navigator.of(context).pushNamed(
               AppRoutes.verificationCode,
-              arguments: context.read<ForgetPasswordViewModel>(),
+              arguments: getIt<ForgetPasswordViewModel>(),
             );
           },
-          builder: (context, state) {
-            final isLoading = state.state.isLoading;
-
-            return SafeArea(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(vertical: 24),
-                child: Form(
-                  key: formKey,
-                  child: Column(
-                    children: [
-                      Text(
-                        AppStrings.forgetPasswordTitle,
-                        style: Theme.of(context).textTheme.bodyMedium,
+          child: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              child: Form(
+                key: formKey,
+                child: Column(
+                  children: [
+                    Text(
+                      AppStrings.forgetPasswordTitle,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      AppStrings.forgetPasswordDescription,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 35),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
                       ),
-                      const SizedBox(height: 16),
-                      Text(
-                        AppStrings.forgetPasswordDescription,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      const SizedBox(height: 35),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
-                        ),
-                        child: TextFormField(
-                          controller: emailController,
-                          keyboardType: TextInputType.emailAddress,
-                          textInputAction: TextInputAction.done,
-                          enabled: !isLoading,
-                          validator: AppValidators.email,
-                          onFieldSubmitted: (_) => _continue(context),
-                          decoration: InputDecoration(
-                            labelText: AppStrings.email,
-                            hintText: AppStrings.enterYourEmail,
+                      child:
+                          BlocBuilder<
+                            ForgetPasswordViewModel,
+                            ForgetPasswordState
+                          >(
+                            buildWhen: (previous, current) =>
+                                previous.sendEmailState.isLoading !=
+                                current.sendEmailState.isLoading,
+                            builder: (context, state) {
+                              final isLoading = state.sendEmailState.isLoading;
+                              return TextFormField(
+                                controller: emailController,
+                                keyboardType: TextInputType.emailAddress,
+                                textInputAction: TextInputAction.done,
+                                enabled: !isLoading,
+                                validator: AppValidators.email,
+                                onFieldSubmitted: (_) => _continue(context),
+                                decoration: InputDecoration(
+                                  labelText: AppStrings.email,
+                                  hintText: AppStrings.enterYourEmail,
+                                ),
+                              );
+                            },
                           ),
-                        ),
-                      ),
-                      const SizedBox(height: 50),
-                      SizedBox(
+                    ),
+                    const SizedBox(height: 50),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: SizedBox(
                         width: context.viewWidth * 0.9,
-                        child: ElevatedButton(
-                          onPressed: isLoading
-                              ? null
-                              : () => _continue(context),
-                          child: isLoading
-                              ? const SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : const Text(AppStrings.continueButton),
-                        ),
+                        child:
+                            BlocBuilder<
+                              ForgetPasswordViewModel,
+                              ForgetPasswordState
+                            >(
+                              buildWhen: (previous, current) =>
+                                  previous.sendEmailState.isLoading !=
+                                  current.sendEmailState.isLoading,
+                              builder: (context, state) {
+                                final isLoading =
+                                    state.sendEmailState.isLoading;
+                                return ElevatedButton(
+                                  onPressed: isLoading
+                                      ? null
+                                      : () => _continue(context),
+                                  child: isLoading
+                                      ? const SizedBox(
+                                          height: 20,
+                                          width: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: Colors.white,
+                                          ),
+                                        )
+                                      : const Text(AppStrings.continueButton),
+                                );
+                              },
+                            ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-            );
-          },
+            ),
+          ),
         ),
       ),
     );
@@ -129,6 +156,8 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
 
     final email = emailController.text.trim();
     FocusScope.of(context).unfocus();
-    context.read<ForgetPasswordViewModel>().sendEmailForResetPassword(email);
+    context.read<ForgetPasswordViewModel>().handleIntent(
+      SendResetPasswordEmailIntent(email),
+    );
   }
 }

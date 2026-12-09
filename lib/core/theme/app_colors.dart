@@ -9,4 +9,5 @@ abstract class AppColors {
   static const Color hint = Color(0xFFA6A6A6);       // hint text
   static const Color disabled = Color(0xFF878787);   // disabled button
   static const Color error = Color(0xFFCC1010);      // error text and border
+  static const Color verificationBorder = Color(0xFF9AA9C1);
 }

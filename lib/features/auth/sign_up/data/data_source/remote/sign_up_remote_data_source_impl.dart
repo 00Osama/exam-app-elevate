@@ -1,5 +1,5 @@
-import 'package:exam_app_elevate/config/api_calls/safe_api_call.dart';
-import 'package:exam_app_elevate/config/base_response/base_response.dart';
+import 'package:exam_app_elevate/Config/api_calls/safe_api_call.dart';
+import 'package:exam_app_elevate/Config/base_response/base_response.dart';
 import 'package:exam_app_elevate/features/auth/models/auth_response_model.dart';
 import 'package:exam_app_elevate/features/auth/sign_up/data/data_source/remote/sign_up_remote_data_source.dart';
 import 'package:exam_app_elevate/features/auth/sign_up/data/models/sign_up_request.dart';

@@ -53,4 +53,12 @@ abstract class AppStrings {
   static const String resetPasswordValidation =
       'Password must contain 6 characters, uppercase letter and number';
   static const String resetPasswordSuccess = 'Password reset successfully';
+  static const String invalidOTP = 'Invalid verification code';
+  static const String passwordMustAtLeast =
+      'Password must be at least 6 characters';
+  static const String emailNotFound = 'Email not found';
+
+  // data source behviour
+  static const String test = 'test';
+  static const String prod = 'prod';
 }

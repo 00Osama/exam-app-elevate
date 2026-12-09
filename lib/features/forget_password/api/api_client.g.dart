@@ -21,11 +21,14 @@ class _ForgetPasswordApiClient implements ForgetPasswordApiClient {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<void> sendEmailForResetPassword(String email) async {
+  Future<void> sendEmailForResetPassword(
+    SendEmailForResetPassword accountEmail,
+  ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(accountEmail.toJson());
     final _options = _setStreamType<void>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -40,11 +43,12 @@ class _ForgetPasswordApiClient implements ForgetPasswordApiClient {
   }
 
   @override
-  Future<void> verifyOTP(String code) async {
+  Future<void> verifyOTP(ResetCode code) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(code.toJson());
     final _options = _setStreamType<void>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -59,13 +63,14 @@ class _ForgetPasswordApiClient implements ForgetPasswordApiClient {
   }
 
   @override
-  Future<void> resetPassword(String password) async {
+  Future<void> resetPassword(ResetPassword newPassword) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(newPassword.toJson());
     final _options = _setStreamType<void>(
-      Options(method: 'POST', headers: _headers, extra: _extra)
+      Options(method: 'PUT', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
             'auth/resetPassword',

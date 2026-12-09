@@ -1,5 +1,6 @@
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/features/default_navigation_screen.dart';
+import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_view_model.dart';
 import 'package:exam_app_elevate/features/home/home_view.dart';
 import 'package:exam_app_elevate/features/auth/login/presentation/view/sign_in_view.dart';
 import 'package:exam_app_elevate/features/auth/sign_up/presentation/view/sign_up_view.dart';
@@ -24,9 +25,17 @@ abstract class AppRouter {
       case AppRoutes.forgetPassword:
         return MaterialPageRoute(builder: (_) => const ForgetPasswordView());
       case AppRoutes.verificationCode:
-        return MaterialPageRoute(builder: (_) => const VerificationCodeView());
+        return MaterialPageRoute(
+          builder: (_) => VerificationCodeView(
+            viewModel: settings.arguments as ForgetPasswordViewModel,
+          ),
+        );
       case AppRoutes.resetPassword:
-        return MaterialPageRoute(builder: (_) => const ResetPasswordView());
+        return MaterialPageRoute(
+          builder: (_) => ResetPasswordView(
+            viewModel: settings.arguments as ForgetPasswordViewModel,
+          ),
+        );
       default:
         return MaterialPageRoute(builder: (_) => const DefaultView());
     }

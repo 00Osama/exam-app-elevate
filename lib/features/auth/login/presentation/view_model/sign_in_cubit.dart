@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/config/base_response/base_response.dart';
+import 'package:exam_app_elevate/Config/base_response/base_response.dart';
 import 'package:exam_app_elevate/core/utils/validators.dart';
 import 'package:exam_app_elevate/features/auth/entity/auth_entity.dart';
 import 'package:exam_app_elevate/features/auth/login/domain/use_cases/sign_in_use_case.dart';

@@ -102,7 +102,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i277.SignInLocalDataSource>(
       () => _i45.SignInLocalDataSourceImpl(gh<_i558.FlutterSecureStorage>()),
     );
-    gh.lazySingleton<_i612.ForgetPasswordRemoteDataSource>(
+    gh.factory<_i612.ForgetPasswordRemoteDataSource>(
       () => _i584.ForgetPasswordRemoteDataSourceImpl(),
       instanceName: 'test',
     );
@@ -124,7 +124,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i595.SignUpRemoteDataSource>(
       () => _i118.SignUpRemoteDataSourceImpl(gh<_i123.SignUpApiClient>()),
     );
-    gh.lazySingleton<_i612.ForgetPasswordRemoteDataSource>(
+    gh.factory<_i612.ForgetPasswordRemoteDataSource>(
       () => _i223.ForgetPasswordRemoteDataSourceImpl(
         gh<_i465.ForgetPasswordApiClient>(),
       ),
@@ -133,7 +133,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i231.SignInRemoteDataSource>(
       () => _i613.SignInRemoteDataSourceImpl(gh<_i243.AuthApiClient>()),
     );
-    gh.lazySingleton<_i639.ForgetPasswordRepo>(
+    gh.factory<_i639.ForgetPasswordRepo>(
       () => _i216.ForgetPasswordRepoImpl(
         gh<_i612.ForgetPasswordRemoteDataSource>(instanceName: 'test'),
       ),
@@ -153,13 +153,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i693.IsLoggedInUseCase>(
       () => _i693.IsLoggedInUseCase(gh<_i965.SignInRepository>()),
     );
-    gh.lazySingleton<_i437.ForgetPasswordUseCase>(
+    gh.factory<_i437.ForgetPasswordUseCase>(
       () => _i437.ForgetPasswordUseCase(gh<_i639.ForgetPasswordRepo>()),
     );
-    gh.lazySingleton<_i56.ResetPasswordUseCase>(
+    gh.factory<_i56.ResetPasswordUseCase>(
       () => _i56.ResetPasswordUseCase(gh<_i639.ForgetPasswordRepo>()),
     );
-    gh.lazySingleton<_i222.VerifyOtpUseCase>(
+    gh.factory<_i222.VerifyOtpUseCase>(
       () => _i222.VerifyOtpUseCase(gh<_i639.ForgetPasswordRepo>()),
     );
     gh.factory<_i497.SignInViewModel>(
