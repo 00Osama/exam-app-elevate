@@ -3,6 +3,7 @@ import 'package:exam_app_elevate/config/base_response/base_response.dart';
 import 'package:exam_app_elevate/features/exam/data/api_client/exam_api_client.dart';
 import 'package:exam_app_elevate/features/exam/data/data_sources/remote/exam_remote_data_source.dart';
 import 'package:exam_app_elevate/features/exam/data/models/exams_on_subject_response.dart';
+import 'package:exam_app_elevate/features/exam/data/models/questions_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_by_id_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_response.dart';
 import 'package:injectable/injectable.dart';
@@ -25,4 +26,11 @@ class ExamRemoteDataSourceimpl implements ExamRemoteDataSource {
   Future<BaseResponse<ExamsOnSubjectResponse>> getExamsOnSubject(String subjectId) {
   return safeApiCall(()=>_apiClient.getExamsOnSubject(subjectId));
   }
+
+  @override
+  Future<BaseResponse<QuestionsResponse>> getAllQuestions(String examId) {
+   return safeApiCall(()=>_apiClient.getExamQuestions(examId));
+  }
+
+
 }

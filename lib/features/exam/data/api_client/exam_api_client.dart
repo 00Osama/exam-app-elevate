@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:exam_app_elevate/core/constants/app_end_points.dart';
 import 'package:exam_app_elevate/features/exam/data/models/exams_on_subject_response.dart';
+import 'package:exam_app_elevate/features/exam/data/models/questions_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_by_id_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_response.dart';
 import 'package:injectable/injectable.dart';
@@ -25,4 +26,6 @@ Future<SubjectByIdResponse> getSubjectById(@Path('id') String id);
 Future<ExamsOnSubjectResponse> getExamsOnSubject(
   @Query('subject') String subjectId,
 );
+@GET(AppEndPoints.questions)
+Future<QuestionsResponse> getExamQuestions(@Query('exam') String examId);
 }

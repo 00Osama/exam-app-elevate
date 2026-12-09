@@ -10,4 +10,6 @@ abstract class AppColors {
   static const Color disabled = Color(0xFF878787);   // disabled button
   static const Color error = Color(0xFFCC1010);      // error text and border
   static const Color shadow = Color(0x1F000000); // card shadow
+  static const Color optionBackground = Color(0xFFEDEFF3); // answer option
+  static const Color selectedOption = Color(0xFFCCD7EB);   // selected answer option
 }

@@ -143,4 +143,20 @@ final ThemeData lightTheme = ThemeData(
     ),
   ),
 ),
+// Outlined button like "Back" and "Start again" in exam questions
+outlinedButtonTheme: OutlinedButtonThemeData(
+  style: OutlinedButton.styleFrom(
+    foregroundColor: AppColors.primary,
+    side: const BorderSide(color: AppColors.primary),
+    minimumSize: const Size(double.infinity, 48),
+    shape: const StadiumBorder(),
+    textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+  ),
+),
+
+// Progress bar above the question in exam questions
+progressIndicatorTheme: const ProgressIndicatorThemeData(
+  color: AppColors.primary,
+  linearTrackColor: AppColors.optionBackground,
+),
 );

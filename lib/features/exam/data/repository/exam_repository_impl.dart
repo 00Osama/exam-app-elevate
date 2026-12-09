@@ -1,9 +1,11 @@
 import 'package:exam_app_elevate/config/base_response/base_response.dart';
 import 'package:exam_app_elevate/features/exam/data/data_sources/remote/exam_remote_data_source.dart';
 import 'package:exam_app_elevate/features/exam/data/models/exams_on_subject_response.dart';
+import 'package:exam_app_elevate/features/exam/data/models/questions_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_by_id_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_response.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/question_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/subject_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/repository/exam_repository.dart';
 import 'package:injectable/injectable.dart';
@@ -68,6 +70,27 @@ class ExamRepositoryImpl implements ExamRepository {
         return ErrorBaseResponse<List<ExamEntity>>.fromErrorMsg(
           response.errMessage,
         );
+    }
+  }
+
+  @override
+  Future<BaseResponse<List<QuestionEntity>>> getAllQuestions(
+    String examId,
+  ) async {
+    final BaseResponse<QuestionsResponse> response = await _examRemoteDataSource
+        .getAllQuestions(examId);
+
+    switch (response) {
+      case SuccessBaseResponse<QuestionsResponse>():
+        List<QuestionEntity> questionEntity =
+            response.data.questions
+                ?.map((question) => question.toDomain())
+                .toList() ??
+            [];
+        return SuccessBaseResponse(data: questionEntity);
+
+      case ErrorBaseResponse<QuestionsResponse>():
+        return ErrorBaseResponse(errorObj: response.errMessage);
     }
   }
 }
