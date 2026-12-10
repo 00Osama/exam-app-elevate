@@ -43,7 +43,7 @@ class _ForgetPasswordApiClient implements ForgetPasswordApiClient {
   }
 
   @override
-  Future<void> verifyOTP(ResetCode code) async {
+  Future<void> verifyOTP(ResetCodeRequest code) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};

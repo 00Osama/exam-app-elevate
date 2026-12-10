@@ -162,8 +162,14 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: SizedBox(
-                          width: double.infinity * 0.9,
+                          width: double.infinity,
                           child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24,
+                                vertical: 12,
+                              ),
+                            ),
                             onPressed: isLoading
                                 ? null
                                 : () => _submit(context),

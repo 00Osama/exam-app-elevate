@@ -40,6 +40,7 @@ abstract class AppStrings {
   static const String forgetPasswordDescription =
       'Please enter your email associated to your account';
   static const String continueButton = 'Continue';
+  static const String resendCodeButton = 'Resend Code';
   static const String verificationCodeTitle = 'Verification Code';
   static const String verificationCodeDescription =
       'Please enter the verification code sent to your email';

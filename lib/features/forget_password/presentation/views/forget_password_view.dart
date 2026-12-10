@@ -1,6 +1,5 @@
 import 'package:exam_app_elevate/Config/Di/di.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
-import 'package:exam_app_elevate/core/extensions/view_width_and_heigth.dart';
 import 'package:exam_app_elevate/core/widgets/back_button.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_states.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_intent.dart';
@@ -108,7 +107,7 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: SizedBox(
-                        width: context.viewWidth * 0.9,
+                        width: double.infinity,
                         child:
                             BlocBuilder<
                               ForgetPasswordViewModel,
@@ -121,6 +120,12 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                                 final isLoading =
                                     state.sendEmailState.isLoading;
                                 return ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 24,
+                                      vertical: 12,
+                                    ),
+                                  ),
                                   onPressed: isLoading
                                       ? null
                                       : () => _continue(context),

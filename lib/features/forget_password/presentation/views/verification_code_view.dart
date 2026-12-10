@@ -1,7 +1,6 @@
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/widgets/back_button.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_states.dart';
-import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_intent.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_view_model.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/widgets/verification_code_input.dart';
 import 'package:flutter/material.dart';
@@ -82,27 +81,56 @@ class _VerificationCodeViewState extends State<VerificationCodeView> {
                         >(
                           builder: (context, state) {
                             return SizedBox(
-                              width: double.infinity * 0.9,
-                              child: ElevatedButton(
-                                onPressed: state.verifyOtpState.isLoading
-                                    ? null
-                                    : () {
-                                        context
-                                            .read<ForgetPasswordViewModel>()
-                                            .handleIntent(
-                                              VerifyResetCodeIntent(code),
-                                            );
-                                      },
-                                child: state.verifyOtpState.isLoading
-                                    ? const SizedBox(
-                                        height: 20,
-                                        width: 20,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          color: Colors.white,
-                                        ),
-                                      )
-                                    : const Text(AppStrings.continueButton),
+                              width: double.infinity,
+                              child: Column(
+                                children: [
+                                  ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 24,
+                                        vertical: 12,
+                                      ),
+                                    ),
+                                    onPressed: () {
+                                      // TODO: add resend code functionality
+                                    },
+
+                                    child: state.verifyOtpState.isLoading
+                                        ? const SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: Colors.white,
+                                            ),
+                                          )
+                                        : const Text(AppStrings.continueButton),
+                                  ),
+                                  const SizedBox(height: 16),
+                                  ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 24,
+                                        vertical: 12,
+                                      ),
+                                    ),
+                                    onPressed: state.verifyOtpState.isLoading
+                                        ? null
+                                        : () {},
+                                    child: state.verifyOtpState.isLoading
+                                        ? const SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: Colors.white,
+                                            ),
+                                          )
+                                        : const Text(
+                                            AppStrings.resendCodeButton,
+                                          ),
+                                  ),
+                                ],
                               ),
                             );
                           },

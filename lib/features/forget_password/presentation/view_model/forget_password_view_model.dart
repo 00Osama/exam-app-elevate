@@ -11,22 +11,25 @@ import 'package:injectable/injectable.dart';
 @injectable
 class ForgetPasswordViewModel extends Cubit<ForgetPasswordState> {
   ForgetPasswordViewModel(
-    this.sendEmailUseCase,
-    this.verifyOtpUseCase,
-    this.resetPasswordUseCase,
+    this._sendEmailUseCase,
+    this._verifyOtpUseCase,
+    this._resetPasswordUseCase,
   ) : super(ForgetPasswordState());
 
-  final ForgetPasswordUseCase sendEmailUseCase;
-  final VerifyOtpUseCase verifyOtpUseCase;
-  final ResetPasswordUseCase resetPasswordUseCase;
+  final ForgetPasswordUseCase _sendEmailUseCase;
+  final VerifyOtpUseCase _verifyOtpUseCase;
+  final ResetPasswordUseCase _resetPasswordUseCase;
 
   Future<void> handleIntent(ForgetPasswordIntent intent) async {
-    if (intent is SendResetPasswordEmailIntent) {
-      await _sendEmail(intent.email);
-    } else if (intent is VerifyResetCodeIntent) {
-      await _verifyOTP(intent.code);
-    } else if (intent is ResetPasswordIntent) {
-      await _resetPassword(intent.newPassword);
+    switch (intent) {
+      case SendResetPasswordEmailIntent():
+        await _sendEmail(intent.email);
+
+      case VerifyResetCodeIntent():
+        await _verifyOTP(intent.code);
+
+      case ResetPasswordIntent():
+        await _resetPassword(intent.newPassword);
     }
   }
 
@@ -43,7 +46,7 @@ class ForgetPasswordViewModel extends Cubit<ForgetPasswordState> {
       ),
     );
 
-    final response = await sendEmailUseCase.sendEmail(email);
+    final response = await _sendEmailUseCase.sendEmail(email);
 
     switch (response) {
       case SuccessBaseResponse<void>():
@@ -106,7 +109,7 @@ class ForgetPasswordViewModel extends Cubit<ForgetPasswordState> {
       ),
     );
 
-    final response = await verifyOtpUseCase.verifyOtp(otp);
+    final response = await _verifyOtpUseCase.verifyOtp(otp);
 
     switch (response) {
       case SuccessBaseResponse<void>():
@@ -146,7 +149,7 @@ class ForgetPasswordViewModel extends Cubit<ForgetPasswordState> {
       ),
     );
 
-    final response = await resetPasswordUseCase.resetPassword(
+    final response = await _resetPasswordUseCase.resetPassword(
       email,
       newPassword,
     );
