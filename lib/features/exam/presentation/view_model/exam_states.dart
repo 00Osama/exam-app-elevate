@@ -2,10 +2,12 @@ import 'package:equatable/equatable.dart';
 import 'package:exam_app_elevate/Config/base_state/base_state.dart';
 
 class ExamState extends Equatable {
-  final BaseState examsState;
+  const ExamState();
 
-  const ExamState({this.examsState = const BaseState()});
+  ExamState copyWith() {
+    return const ExamState();
+  }
 
   @override
-  List<Object?> get props => [examsState];
+  List<Object?> get props => [];
 }

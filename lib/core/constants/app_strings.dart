@@ -34,6 +34,36 @@ abstract class AppStrings {
   static const String phoneNotValid = 'Phone number is not valid';
   static const String passwordsNotMatch = 'Passwords do not match';
 
+  // Exam card
+  static const String minutes = 'Minutes';
+  static const String min = 'min.';
+  static const String question = 'Question';
+  static const String correctAnswersIn = 'corrected answers in';
+
+  // Bottom navigation
+  static const String explore = 'Explore';
+  static const String result = 'Result';
+  static const String profile = 'Profile';
+
+  // Error view
+  static const String retry = 'Retry';
+  // Empty view
+  static const String noDataFound = 'No data found';
+  static const String noSearchResults = 'No results found';
+  // Explore
+  static const String survey = 'Survey';
+  static const String search = 'Search';
+  static const String browseBySubject = 'Browse by subject';
+  // Start exam
+  static const String instructions = 'Instructions';
+  static const String start = 'Start';
+  static const List<String> examInstructions = [
+    'Read each question carefully before you answer.',
+    'You can not go to the next question before you answer the current one.',
+    'The exam ends when the time is over.',
+  ];
+  static const String bullet = '\u2022';
+
   // Forget password
   static const String passwordTitle = 'Password';
   static const String forgetPasswordTitle = 'Forget Password';
