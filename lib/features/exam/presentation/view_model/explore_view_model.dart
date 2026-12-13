@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/config/base_response/base_response.dart';
+import 'package:exam_app_elevate/Config/base_response/base_response.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/subject_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/use_cases/get_all_subjects_use_case.dart';
@@ -14,7 +14,7 @@ class ExploreViewModel extends Cubit<ExploreState> {
   final GetExamsOnSubjectUseCase _examsOnSubjectUseCase;
 
   ExploreViewModel(this._allSubjectsUseCase, this._examsOnSubjectUseCase)
-      : super(const ExploreState());
+    : super(const ExploreState());
 
   // The only entry point for the view
   void onEvent(ExamEvents event) {

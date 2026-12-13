@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/config/base_response/base_response.dart';
+import 'package:exam_app_elevate/Config/base_response/base_response.dart';
 import 'package:exam_app_elevate/features/exam/data/data_sources/remote/exam_remote_data_source.dart';
 import 'package:exam_app_elevate/features/exam/data/models/exams_on_subject_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_by_id_response.dart';
