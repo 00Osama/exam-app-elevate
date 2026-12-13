@@ -3,7 +3,7 @@ import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/core/widgets/empty_view.dart';
 import 'package:exam_app_elevate/core/widgets/error_view.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/subject_entity.dart';
-import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_events.dart';
+import 'package:exam_app_elevate/features/exam/presentation/view_model/explore_events.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/explore_states.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/explore_view_model.dart';
 import 'package:exam_app_elevate/features/exam/presentation/widgets/exam_card.dart';

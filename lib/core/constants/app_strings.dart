@@ -63,4 +63,13 @@ static const List<String> examInstructions = [
   'The exam ends when the time is over.',
 ];
 static const String bullet = '\u2022';
+
+// Exam Questions
+static const String exam = 'Exam';
+static const String of = 'of';
+static const String back = 'Back';
+static const String next = 'Next';
+static const String submit = 'Submit';
+static const String timeOut = 'Time out !!';
+static const String viewScore = 'View score';
 }

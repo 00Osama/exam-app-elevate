@@ -11,4 +11,6 @@ class GetAllQuestionsUseCase {
   Future<BaseResponse<List<QuestionEntity>>> call(String examId) {
     return _examRepository.getAllQuestions(examId);
   }
+
+  
 }

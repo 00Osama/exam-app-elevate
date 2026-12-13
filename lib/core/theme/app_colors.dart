@@ -12,4 +12,5 @@ abstract class AppColors {
   static const Color shadow = Color(0x1F000000); // card shadow
   static const Color optionBackground = Color(0xFFEDEFF3); // answer option
   static const Color selectedOption = Color(0xFFCCD7EB);   // selected answer option
+  static const Color success = Color(0xFF11CE19);
 }

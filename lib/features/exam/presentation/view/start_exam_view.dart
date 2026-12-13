@@ -1,3 +1,4 @@
+import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/theme/app_colors.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
@@ -71,16 +72,18 @@ class StartExamView extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Text(
-                 '${AppStrings.bullet}  $instruction',
+                  '${AppStrings.bullet}  $instruction',
                   style: theme.textTheme.bodySmall,
                 ),
               ),
             const SizedBox(height: 32),
 
             ElevatedButton(
-              onPressed: () {
-                // TODO: go to the questions screen with exam.id
-              },
+              onPressed: () => Navigator.pushReplacementNamed(
+                context,
+                AppRoutes.exam,
+                arguments: exam,
+              ),
               child: const Text(AppStrings.start),
             ),
           ],
