@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:exam_app_elevate/config/constants/app_end_points.dart';
+import 'package:exam_app_elevate/Config/Constants/app_end_points.dart';
 import 'package:exam_app_elevate/features/auth/models/auth_response_model.dart';
 import 'package:exam_app_elevate/features/auth/sign_up/data/models/sign_up_request.dart';
 import 'package:injectable/injectable.dart';

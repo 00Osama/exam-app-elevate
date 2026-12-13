@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Shown when the route name is not found
 class DefaultView extends StatelessWidget {
@@ -6,5 +6,6 @@ class DefaultView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-return const Scaffold(body: Center(child: Text('DEFAULT')));  }
+    return const Scaffold(backgroundColor: Colors.white);
+  }
 }

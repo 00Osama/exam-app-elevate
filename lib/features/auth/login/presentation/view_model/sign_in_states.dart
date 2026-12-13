@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:exam_app_elevate/config/base_state/base_state.dart';
+import 'package:exam_app_elevate/Config/base_state/base_state.dart';
 import 'package:exam_app_elevate/features/auth/entity/auth_entity.dart';
 
 class SignInState extends Equatable {

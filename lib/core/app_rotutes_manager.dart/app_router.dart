@@ -5,10 +5,15 @@ import 'package:exam_app_elevate/features/exam/domain/entity/subject_entity.dart
 import 'package:exam_app_elevate/features/exam/presentation/view/exam_questions_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view/start_exam_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view/subjects_exams_view.dart';
+import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_view_model.dart';
 import 'package:exam_app_elevate/features/home/home_view.dart';
 import 'package:exam_app_elevate/features/auth/login/presentation/view/sign_in_view.dart';
 import 'package:exam_app_elevate/features/auth/sign_up/presentation/view/sign_up_view.dart';
 import 'package:exam_app_elevate/features/splash/spash_view.dart';
+import 'package:exam_app_elevate/features/forget_password/presentation/views/reset_password_view.dart';
+import 'package:exam_app_elevate/features/forget_password/presentation/views/forget_password_view.dart';
+import 'package:exam_app_elevate/features/forget_password/presentation/views/verification_code_view.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 abstract class AppRouter {
@@ -22,18 +27,19 @@ abstract class AppRouter {
         return MaterialPageRoute(builder: (_) => const SignUpView());
       case AppRoutes.home:
         return MaterialPageRoute(builder: (_) => const HomeView());
-      case AppRoutes.subjectExams:
-        final SubjectEntity subject = settings.arguments as SubjectEntity;
+      case AppRoutes.forgetPassword:
+        return MaterialPageRoute(builder: (_) => const ForgetPasswordView());
+      case AppRoutes.verificationCode:
         return MaterialPageRoute(
-          builder: (_) => SubjectExamsView(subject: subject),
+          builder: (_) => VerificationCodeView(
+            viewModel: settings.arguments as ForgetPasswordViewModel,
+          ),
         );
-      case AppRoutes.startExam:
-        final args =
-            settings.arguments as ({String subjectName, ExamEntity exam});
+      case AppRoutes.resetPassword:
         return MaterialPageRoute(
-          builder: (_) =>
-              // The subject name and the exam sent from the subject exams screen
-              StartExamView(subjectName: args.subjectName, exam: args.exam),
+          builder: (_) => ResetPasswordView(
+            viewModel: settings.arguments as ForgetPasswordViewModel,
+          ),
         );
       case AppRoutes.exam:
         final ExamEntity exam = settings.arguments as ExamEntity;

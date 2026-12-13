@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/config/di/di.dart';
+import 'package:exam_app_elevate/Config/Di/di.dart';
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/theme/app_colors.dart';
@@ -137,7 +137,10 @@ class _SignInViewState extends State<SignInView> {
                         const Spacer(),
                         TextButton(
                           onPressed: () {
-                            // TODO: go to forget password
+                            Navigator.pushNamed(
+                              context,
+                              AppRoutes.forgetPassword,
+                            );
                           },
                           child: const Text(AppStrings.forgetPassword),
                         ),

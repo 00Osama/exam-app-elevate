@@ -6,13 +6,14 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class DioModule {
   @singleton
-  Dio dio(AuthInterceptor authInterceptor) => Dio(
-        BaseOptions(
-          baseUrl: AppEndPoints.baseUrl,
-          connectTimeout: const Duration(seconds: 10),
-          receiveTimeout: const Duration(seconds: 10),
-        ),
-      )
+  Dio dio(AuthInterceptor authInterceptor) =>
+      Dio(
+          BaseOptions(
+            baseUrl: AppEndPoints.baseUrl,
+            connectTimeout: const Duration(seconds: 10),
+            receiveTimeout: const Duration(seconds: 10),
+          ),
+        )
         ..interceptors.add(authInterceptor)
         ..interceptors.add(
           LogInterceptor(requestBody: true, responseBody: true),
