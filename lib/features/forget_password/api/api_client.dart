@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:exam_app_elevate/Config/Constants/app_end_points.dart';
+import 'package:exam_app_elevate/config/constants/app_end_points.dart';
 import 'package:exam_app_elevate/features/forget_password/data/models/reset_code_request.dart';
 import 'package:exam_app_elevate/features/forget_password/data/models/reset_password.dart';
 import 'package:exam_app_elevate/features/forget_password/data/models/send_email_for_reset_password.dart';

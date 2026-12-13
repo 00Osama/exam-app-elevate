@@ -6,8 +6,6 @@ abstract class AppRoutes {
   static const String subjectExams = '/subject-exams';
   static const String startExam ='/start-exam';
   static const String exam = '/exam';
-}
-  static const String startExam = '/start-exam';
   static const String forgetPassword = '/forget-password';
   static const String verificationCode = '/forget-password/verification-code';
   static const String resetPassword = '/forget-password/reset-password';

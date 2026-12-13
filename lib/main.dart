@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/Config/Di/di.dart';
+import 'package:exam_app_elevate/config/di/di.dart';
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_router.dart';
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/core/theme/app_light_theme.dart';
