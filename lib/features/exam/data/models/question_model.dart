@@ -3,6 +3,7 @@ import 'package:exam_app_elevate/features/exam/data/models/answer_model.dart';
 import 'package:exam_app_elevate/features/exam/data/models/exam_model.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_model.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/question_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/question_type.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'question_model.g.dart';
@@ -40,7 +41,11 @@ class QuestionModel {
       id: id ?? '',
       question: question ?? '',
       answers: answers?.map((answer) => answer.toDomain()).toList() ?? [],
-      isMultipleChoice: type == ApiConstant.multipleChoiceType,
+      // Map the API string to the domain enum
+      type: switch (type) {
+        ApiConstant.multipleChoiceType => QuestionType.multipleChoice,
+        _ => QuestionType.singleChoice,
+      },
     );
   }
 }

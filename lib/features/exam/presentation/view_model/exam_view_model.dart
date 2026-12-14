@@ -5,6 +5,7 @@ import 'package:exam_app_elevate/features/exam/domain/entity/question_entity.dar
 import 'package:exam_app_elevate/features/exam/domain/use_cases/get_all_questions_use_case.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_events.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_states.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/question_type.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -25,7 +26,8 @@ class ExamViewModel extends Cubit<ExamState> {
       case SelectAnswerEvent():
         _selectAnswer(event.answerKey);
       case NextQuestionEvent():
-        if (!state.isLastQuestion) {
+            // Do not move before the current question is answered
+        if (!state.isLastQuestion && state.isCurrentQuestionAnswered) {
           emit(state.copyWith(currentIndex: state.currentIndex + 1));
         }
       case PreviousQuestionEvent():
@@ -81,7 +83,7 @@ class ExamViewModel extends Cubit<ExamState> {
     final Map<String, List<String>> answers = Map.of(state.selectedAnswers);
     final List<String> keys = List.of(answers[question.id] ?? []);
 
-    if (question.isMultipleChoice) {
+    if (question.type.isMultipleChoice) {
       // Multiple choice: tap again to unselect (toggle)
       keys.contains(answerKey) ? keys.remove(answerKey) : keys.add(answerKey);
       answers[question.id] = keys;

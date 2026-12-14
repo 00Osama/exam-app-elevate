@@ -43,7 +43,13 @@ class ExamState extends Equatable {
   int get questionsCount => questionsState.data?.length ?? 0;
 
   bool get isLastQuestion => currentIndex == questionsCount - 1;
-
+  
+ // True when the user chose at least one answer for the current question
+  bool get isCurrentQuestionAnswered {
+    final question = currentQuestion;
+    if (question == null) return false;
+    return selectedAnswers[question.id]?.isNotEmpty ?? false;
+  }
   @override
   List<Object?> get props => [
     questionsState,
