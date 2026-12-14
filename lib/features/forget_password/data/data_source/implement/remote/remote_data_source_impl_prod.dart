@@ -1,5 +1,5 @@
-import 'package:exam_app_elevate/Config/api_calls/safe_api_call.dart';
-import 'package:exam_app_elevate/Config/base_response/base_response.dart';
+import 'package:exam_app_elevate/config/api_calls/safe_api_call.dart';
+import 'package:exam_app_elevate/config/base_response/base_response.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/features/forget_password/api/api_client.dart';
 import 'package:exam_app_elevate/features/forget_password/data/data_source/interface/remote/remote_data_source.dart';

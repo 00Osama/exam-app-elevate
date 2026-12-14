@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/Config/base_response/base_response.dart';
+import 'package:exam_app_elevate/config/base_response/base_response.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/features/forget_password/domain/use_cases/forget_password_use_case.dart';
 import 'package:exam_app_elevate/features/forget_password/domain/use_cases/reset_password_use_case.dart';

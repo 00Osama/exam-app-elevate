@@ -45,26 +45,34 @@ abstract class AppStrings {
   static const String result = 'Result';
   static const String profile = 'Profile';
 
-  // Error view
-  static const String retry = 'Retry';
-  // Empty view
-  static const String noDataFound = 'No data found';
-  static const String noSearchResults = 'No results found';
-  // Explore
-  static const String survey = 'Survey';
-  static const String search = 'Search';
-  static const String browseBySubject = 'Browse by subject';
-  // Start exam
-  static const String instructions = 'Instructions';
-  static const String start = 'Start';
-  static const List<String> examInstructions = [
-    'Read each question carefully before you answer.',
-    'You can not go to the next question before you answer the current one.',
-    'The exam ends when the time is over.',
-  ];
-  static const String bullet = '\u2022';
+// Error view
+static const String retry = 'Retry';
+// Empty view
+static const String noDataFound = 'No data found';
+static const String noSearchResults = 'No results found';
+// Explore
+static const String survey = 'Survey';
+static const String search = 'Search';
+static const String browseBySubject = 'Browse by subject';
+// Start exam
+static const String instructions = 'Instructions';
+static const String start = 'Start';
+static const List<String> examInstructions = [
+  'Read each question carefully before you answer.',
+  'You can not go to the next question before you answer the current one.',
+  'The exam ends when the time is over.',
+];
+static const String bullet = '\u2022';
 
-  // Forget password
+// Exam Questions
+static const String exam = 'Exam';
+static const String of = 'of';
+static const String back = 'Back';
+static const String next = 'Next';
+static const String submit = 'Submit';
+static const String timeOut = 'Time out !!';
+static const String viewScore = 'View score';
+// Forget password
   static const String passwordTitle = 'Password';
   static const String forgetPasswordTitle = 'Forget Password';
   static const String forgetPasswordDescription =

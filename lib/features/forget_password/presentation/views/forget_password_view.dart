@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/Config/Di/di.dart';
+import 'package:exam_app_elevate/config/di/di.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/widgets/back_button.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_states.dart';

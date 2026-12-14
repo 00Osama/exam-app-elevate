@@ -1,5 +1,11 @@
+import 'dart:developer';
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/features/default_navigation_screen.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/subject_entity.dart';
+import 'package:exam_app_elevate/features/exam/presentation/view/exam_questions_view.dart';
+import 'package:exam_app_elevate/features/exam/presentation/view/start_exam_view.dart';
+import 'package:exam_app_elevate/features/exam/presentation/view/subjects_exams_view.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_view_model.dart';
 import 'package:exam_app_elevate/features/home/home_view.dart';
 import 'package:exam_app_elevate/features/auth/login/presentation/view/sign_in_view.dart';
@@ -13,6 +19,7 @@ import 'package:flutter/material.dart';
 
 abstract class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
+    log('route: ${settings.name}', name: 'AppRouter');
     switch (settings.name) {
       case AppRoutes.splash:
         return MaterialPageRoute(builder: (_) => const SplashView());
@@ -36,6 +43,23 @@ abstract class AppRouter {
             viewModel: settings.arguments as ForgetPasswordViewModel,
           ),
         );
+              case AppRoutes.subjectExams:
+        // The subject sent from the explore screen
+        final SubjectEntity subject = settings.arguments as SubjectEntity;
+        return MaterialPageRoute(
+          builder: (_) => SubjectExamsView(subject: subject),
+        );
+      case AppRoutes.startExam:
+        // The subject name and the exam sent from the subject exams screen
+        final args =
+            settings.arguments as ({String subjectName, ExamEntity exam});
+        return MaterialPageRoute(
+          builder: (_) =>
+              StartExamView(subjectName: args.subjectName, exam: args.exam),
+        );
+      case AppRoutes.exam:
+        final ExamEntity exam = settings.arguments as ExamEntity;
+        return MaterialPageRoute(builder: (_) => ExamView(exam: exam));
       default:
         return MaterialPageRoute(builder: (_) => const DefaultView());
     }
