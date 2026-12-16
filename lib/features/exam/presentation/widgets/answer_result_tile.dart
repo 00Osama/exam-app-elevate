@@ -19,6 +19,7 @@ class AnswerResultTile extends StatelessWidget {
   Widget build(BuildContext context) {
     // Green for the correct answer, red for the wrong one, blue for the rest
     final Color color = switch (status) {
+      // A switch returns a value for each status
       AnswerResultStatus.correct => AppColors.success,
       AnswerResultStatus.wrong => AppColors.error,
       AnswerResultStatus.none => AppColors.primary,

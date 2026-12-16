@@ -36,6 +36,8 @@ class CheckAnswersResponse {
       wrong: wrong ?? 0,
       // Read the number as a decimal then round it, "33.33%" becomes 33
       percentage:
+       // double.tryParse reads decimals like "33.33",
+      // then round() turns it into a whole number
           double.tryParse(total?.replaceAll('%', '') ?? '')?.round() ?? 0,
       wrongQuestions:
           wrongQuestions?.map((question) => question.toDomain()).toList() ?? [],

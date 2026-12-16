@@ -43,9 +43,12 @@ class ScoreView extends StatelessWidget {
                     width: circleSize,
                     height: circleSize,
                     child: Stack(
+                       // The circle takes the full size of the SizedBox
                       fit: StackFit.expand,
                       children: [
                         CircularProgressIndicator(
+                          // With a value it shows a percent instead of spinning,
+                          // it takes a number from 0 to 1
                           value: result.percentage / 100,
                           strokeWidth: 6,
                           color: AppColors.primary,
