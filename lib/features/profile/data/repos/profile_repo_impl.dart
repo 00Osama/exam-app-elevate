@@ -5,14 +5,14 @@ import 'package:exam_app_elevate/features/profile/domain/entity/profile_entity.d
 import 'package:exam_app_elevate/features/profile/domain/repos/profile_repo.dart';
 import 'package:injectable/injectable.dart';
 
-@Injectable(as: GetProfileDataRepo)
-class GetProfileDataRepoImpl implements GetProfileDataRepo {
-  GetProfileDataRepoImpl(this.profileRemoteDataSource);
+@Injectable(as: ProfileRepo)
+class ProfileDataRepoImpl implements ProfileRepo {
+  ProfileDataRepoImpl(this.profileRemoteDataSource);
   final ProfileRemoteDataSource profileRemoteDataSource;
 
   @override
-  Future<BaseResponse<ProfileEntity>> getProfileData(String token) async {
-    final response = await profileRemoteDataSource.getProfileData(token);
+  Future<BaseResponse<ProfileEntity>> getProfileData() async {
+    final response = await profileRemoteDataSource.getProfileData();
 
     switch (response) {
       case SuccessBaseResponse<ProfileData>():
@@ -28,11 +28,9 @@ class GetProfileDataRepoImpl implements GetProfileDataRepo {
 
   @override
   Future<BaseResponse<ProfileEntity>> updateProfile(
-    String token,
     ProfileData newProfileData,
   ) async {
     final response = await profileRemoteDataSource.updateProfile(
-      token,
       newProfileData,
     );
 

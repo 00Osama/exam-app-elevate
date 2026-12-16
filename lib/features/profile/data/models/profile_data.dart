@@ -3,6 +3,7 @@
 //     final getProfileData = getProfileDataFromJson(jsonString);
 
 import 'package:exam_app_elevate/features/profile/data/models/user.dart';
+import 'package:exam_app_elevate/features/profile/domain/entity/profile_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import 'dart:convert';
@@ -27,4 +28,21 @@ class ProfileData {
       _$ProfileDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$ProfileDataToJson(this);
+}
+
+ProfileEntity mapProfileDataToEntity(ProfileData profileData) {
+  final user = profileData.user;
+
+  return ProfileEntity(
+    id: user.id,
+    username: user.username,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    email: user.email,
+    phone: user.phone,
+    role: user.role,
+    isVerified: user.isVerified,
+    createdAt: user.createdAt,
+    passwordChangedAt: user.passwordChangedAt,
+  );
 }

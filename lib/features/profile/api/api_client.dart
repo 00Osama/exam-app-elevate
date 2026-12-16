@@ -14,11 +14,8 @@ abstract class ProfileApiClient {
   factory ProfileApiClient(Dio dio) = _ProfileApiClient;
 
   @GET(AppEndPoints.profileData)
-  Future<ProfileData> getProfileData(@Header('token') String token);
+  Future<ProfileData> getProfileData();
 
   @PUT(AppEndPoints.editProfile)
-  Future<ProfileData> updateProfile(
-    @Header('token') String token,
-    @Body() ProfileData profileData,
-  );
+  Future<ProfileData> updateProfile(@Body() ProfileData profileData);
 }

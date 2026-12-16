@@ -1,0 +1,108 @@
+import 'package:exam_app_elevate/Config/base_response/base_response.dart';
+import 'package:exam_app_elevate/features/profile/data/models/profile_data.dart';
+import 'package:exam_app_elevate/features/profile/domain/entity/profile_entity.dart';
+import 'package:exam_app_elevate/features/profile/domain/use_cases/get_profile_data_use_case.dart';
+import 'package:exam_app_elevate/features/profile/domain/use_cases/update_profile_use_case.dart';
+import 'package:exam_app_elevate/features/profile/presentation/view_model/profile_intent.dart';
+import 'package:exam_app_elevate/features/profile/presentation/view_model/profile_states.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
+
+@injectable
+class ProfileCubit extends Cubit<ProfileStates> {
+  ProfileCubit(this._getProfileDataUseCase, this._updateProfileUseCase)
+    : super(const ProfileStates());
+
+  final GetProfileDataUseCase _getProfileDataUseCase;
+  final UpdateProfileUseCase _updateProfileUseCase;
+
+  Future<void> handleIntent(ProfileIntent intent) async {
+    switch (intent) {
+      case GetProfileDataIntent():
+        await _getProfileData();
+      case UpdateProfileIntent():
+        await _updateProfile(intent.profileData);
+    }
+  }
+
+  Future<void> _getProfileData() async {
+    if (state.profileData.isLoading) return;
+
+    emit(
+      state.copyWith(
+        profileData: state.profileData.copyWith(isLoading: true, errMsg: null),
+      ),
+    );
+
+    final response = await _getProfileDataUseCase.getProfileData();
+
+    if (isClosed) return;
+
+    switch (response) {
+      case SuccessBaseResponse<ProfileEntity>():
+        emit(
+          state.copyWith(
+            profileData: state.profileData.copyWith(
+              isLoading: false,
+              data: response.data,
+              clearError: true,
+            ),
+          ),
+        );
+      case ErrorBaseResponse<ProfileEntity>():
+        emit(
+          state.copyWith(
+            profileData: state.profileData.copyWith(
+              isLoading: false,
+              errMsg: response.errMessage,
+            ),
+          ),
+        );
+    }
+  }
+
+  Future<void> _updateProfile(ProfileData profileData) async {
+    if (state.updateProfileData.isLoading) return;
+
+    emit(
+      state.copyWith(
+        updateProfileData: state.updateProfileData.copyWith(
+          isLoading: true,
+          errMsg: null,
+        ),
+      ),
+    );
+
+    final response = await _updateProfileUseCase.updateProfile(profileData);
+
+    if (isClosed) return;
+
+    switch (response) {
+      case SuccessBaseResponse<ProfileEntity>():
+        emit(
+          state.copyWith(
+            updateProfileData: state.updateProfileData.copyWith(
+              isLoading: false,
+              data: response.data,
+              clearError: true,
+            ),
+            profileData: state.profileData.copyWith(
+              data: response.data,
+              clearError: true,
+            ),
+          ),
+        );
+      case ErrorBaseResponse<ProfileEntity>():
+        emit(
+          state.copyWith(
+            updateProfileData: state.updateProfileData.copyWith(
+              isLoading: false,
+              errMsg: response.errMessage,
+            ),
+          ),
+        );
+    }
+  }
+}
+
+typedef ProfileViewModel = ProfileCubit;

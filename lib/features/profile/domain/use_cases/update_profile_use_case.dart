@@ -7,12 +7,11 @@ import 'package:injectable/injectable.dart';
 @injectable
 class UpdateProfileUseCase {
   UpdateProfileUseCase(this.getProfileDataRepo);
-  final GetProfileDataRepo getProfileDataRepo;
+  final ProfileRepo getProfileDataRepo;
 
   Future<BaseResponse<ProfileEntity>> updateProfile(
-    String token,
     ProfileData newProfileData,
   ) async {
-    return await getProfileDataRepo.updateProfile(token, newProfileData);
+    return await getProfileDataRepo.updateProfile(newProfileData);
   }
 }

@@ -6,9 +6,9 @@ import 'package:injectable/injectable.dart';
 @injectable
 class GetProfileDataUseCase {
   GetProfileDataUseCase(this.getProfileDataRepo);
-  final GetProfileDataRepo getProfileDataRepo;
+  final ProfileRepo getProfileDataRepo;
 
-  Future<BaseResponse<ProfileEntity>> getProfileData(String token) async {
-    return await getProfileDataRepo.getProfileData(token);
+  Future<BaseResponse<ProfileEntity>> getProfileData() async {
+    return await getProfileDataRepo.getProfileData();
   }
 }

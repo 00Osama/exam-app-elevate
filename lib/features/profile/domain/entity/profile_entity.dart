@@ -1,6 +1,6 @@
-import 'package:exam_app_elevate/features/profile/data/models/profile_data.dart';
+import 'package:equatable/equatable.dart';
 
-class ProfileEntity {
+class ProfileEntity extends Equatable {
   final String id;
   final String username;
   final String firstName;
@@ -24,21 +24,18 @@ class ProfileEntity {
     required this.createdAt,
     required this.passwordChangedAt,
   });
-}
 
-ProfileEntity mapProfileDataToEntity(ProfileData profileData) {
-  final user = profileData.user;
-
-  return ProfileEntity(
-    id: user.id,
-    username: user.username,
-    firstName: user.firstName,
-    lastName: user.lastName,
-    email: user.email,
-    phone: user.phone,
-    role: user.role,
-    isVerified: user.isVerified,
-    createdAt: user.createdAt,
-    passwordChangedAt: user.passwordChangedAt,
-  );
+  @override
+  List<Object?> get props => [
+    id,
+    username,
+    firstName,
+    lastName,
+    email,
+    phone,
+    role,
+    isVerified,
+    createdAt,
+    passwordChangedAt,
+  ];
 }
