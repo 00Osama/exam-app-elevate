@@ -134,7 +134,11 @@ class ExamView extends StatelessWidget {
                   Navigator.pushReplacementNamed(
                     context,
                     AppRoutes.score,
-                    arguments: (exam: exam, result: checkResultState.data!),
+                    arguments: (
+                      exam: exam,
+                      questions: state.questionsState.data!,
+                      result: checkResultState.data!,
+                    ),
                   );
                 }
               },

@@ -1,10 +1,13 @@
 import 'dart:developer';
+
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/features/default_navigation_screen.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/check_result_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/question_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/subject_entity.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view/exam_questions_view.dart';
+import 'package:exam_app_elevate/features/exam/presentation/view/result_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view/score_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view/start_exam_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view/subjects_exams_view.dart';
@@ -45,7 +48,7 @@ abstract class AppRouter {
             viewModel: settings.arguments as ForgetPasswordViewModel,
           ),
         );
-              case AppRoutes.subjectExams:
+      case AppRoutes.subjectExams:
         // The subject sent from the explore screen
         final SubjectEntity subject = settings.arguments as SubjectEntity;
         return MaterialPageRoute(
@@ -63,11 +66,29 @@ abstract class AppRouter {
         final ExamEntity exam = settings.arguments as ExamEntity;
         return MaterialPageRoute(builder: (_) => ExamView(exam: exam));
       case AppRoutes.score:
-        // The exam to start again, and the result from the check API
+        // The exam to start again, its questions, and the check result
         final args =
-            settings.arguments as ({ExamEntity exam, CheckResultEntity result});
+            settings.arguments
+                as ({
+                  ExamEntity exam,
+                  List<QuestionEntity> questions,
+                  CheckResultEntity result,
+                });
         return MaterialPageRoute(
-          builder: (_) => ScoreView(exam: args.exam, result: args.result),
+          builder: (_) => ScoreView(
+            exam: args.exam,
+            questions: args.questions,
+            result: args.result,
+          ),
+        );
+      case AppRoutes.results:
+        // The questions for the answers text, and the result for the colors
+        final args =
+            settings.arguments
+                as ({List<QuestionEntity> questions, CheckResultEntity result});
+        return MaterialPageRoute(
+          builder: (_) =>
+              RestultsView(questions: args.questions, result: args.result),
         );
       default:
         return MaterialPageRoute(builder: (_) => const DefaultView());

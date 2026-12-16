@@ -122,7 +122,6 @@ class ExamRepositoryImpl implements ExamRepository {
 
     final BaseResponse<CheckAnswersResponse> response =
         await _examRemoteDataSource.checkAnswers(request);
-
     switch (response) {
       case SuccessBaseResponse<CheckAnswersResponse>():
         return SuccessBaseResponse<CheckResultEntity>(data: response.data.toDomain());

@@ -3,14 +3,21 @@ import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/theme/app_colors.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/check_result_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/question_entity.dart';
 import 'package:exam_app_elevate/features/exam/presentation/widgets/score_count_row.dart';
 import 'package:flutter/material.dart';
 
 class ScoreView extends StatelessWidget {
   final ExamEntity exam;
   final CheckResultEntity result;
+  final List<QuestionEntity> questions;
 
-  const ScoreView({super.key, required this.exam, required this.result});
+  const ScoreView({
+    super.key,
+    required this.exam,
+    required this.result,
+    required this.questions,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -76,8 +83,11 @@ class ScoreView extends StatelessWidget {
               const SizedBox(height: 56),
 
               ElevatedButton(
-                // TODO: go to the results screen with the result
-                onPressed: () {},
+                onPressed: () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.results,
+                  arguments: (questions: questions, result: result),
+                ),
                 child: const Text(AppStrings.showResults),
               ),
               const SizedBox(height: 16),
