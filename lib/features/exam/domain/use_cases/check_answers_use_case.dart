@@ -5,9 +5,9 @@ import 'package:exam_app_elevate/features/exam/domain/repository/exam_repository
 import 'package:injectable/injectable.dart';
 
 @injectable
-class CheckAnswersResultUseCase {
-  ExamRepository _examRepository;
-  CheckAnswersResultUseCase(this._examRepository);
+class CheckAnswersUseCase {
+  final ExamRepository _examRepository;
+  CheckAnswersUseCase(this._examRepository);
 
   Future<BaseResponse<CheckResultEntity>> call(CheckAnswersParams param) {
     return _examRepository.checkAnswers(param: param);

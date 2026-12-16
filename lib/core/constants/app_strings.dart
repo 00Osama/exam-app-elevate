@@ -100,4 +100,12 @@ static const String viewScore = 'View score';
   // data source behviour
   static const String test = 'test';
   static const String prod = 'prod';
+
+//Score Screen
+  static const String examScore = 'Exam score';
+  static const String yourScore = 'Your score';
+  static const String correct = 'Correct';
+  static const String incorrect = 'Incorrect';
+  static const String showResults = 'Show results';
+  static const String startAgain = 'Start again';
 }

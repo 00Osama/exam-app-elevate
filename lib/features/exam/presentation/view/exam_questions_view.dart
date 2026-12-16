@@ -1,14 +1,15 @@
 import 'package:exam_app_elevate/config/di/di.dart';
+import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 import 'package:exam_app_elevate/core/theme/app_colors.dart';
 import 'package:exam_app_elevate/core/widgets/empty_view.dart';
 import 'package:exam_app_elevate/core/widgets/error_view.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/question_type.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_events.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_states.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_view_model.dart';
 import 'package:exam_app_elevate/features/exam/presentation/widgets/answer_option_tile.dart';
-import 'package:exam_app_elevate/features/exam/domain/entity/question_type.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -65,45 +66,80 @@ class ExamView extends StatelessWidget {
             ),
           ],
         ),
-        // Show the time out dialog once, when the time is over
-        body: BlocListener<ExamViewModel, ExamState>(
-          listenWhen: (previous, current) =>
-              !previous.isTimeOut && current.isTimeOut,
-          listener: (context, state) {
-            showDialog(
-              context: context,
-              barrierDismissible: false,
-              builder: (dialogContext) => AlertDialog(
-                content: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.hourglass_bottom,
-                      size: 48,
-                      color: AppColors.grey,
+        body: MultiBlocListener(
+          listeners: [
+            // Show the time out dialog once, when the time is over
+            BlocListener<ExamViewModel, ExamState>(
+              listenWhen: (previous, current) =>
+                  !previous.isTimeOut && current.isTimeOut,
+              listener: (context, state) {
+                showDialog(
+                  context: context,
+                  // Do not close when the user taps outside the dialog
+                  barrierDismissible: false,
+                  builder: (dialogContext) => PopScope(
+                    // Do not close with the back button, only with View score
+                    canPop: false,
+                    child: AlertDialog(
+                      content: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.hourglass_bottom,
+                            size: 48,
+                            color: AppColors.grey,
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            AppStrings.timeOut,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(color: AppColors.error),
+                          ),
+                          const SizedBox(height: 16),
+                          ElevatedButton(
+                            onPressed: () {
+                              // go back to exam view to be able to navigate to score screen
+                              Navigator.pop(dialogContext);
+                              // The submit listener opens the score screen
+                              context.read<ExamViewModel>().onEvent(
+                                SubmitExamEvent(),
+                              );
+                            },
+                            child: const Text(AppStrings.viewScore),
+                          ),
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      AppStrings.timeOut,
-                      style: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(color: AppColors.error),
-                    ),
-                    const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.pop(dialogContext);
-                        context.read<ExamViewModel>().onEvent(
-                          SubmitExamEvent(),
-                        );
-                        // TODO: go to the score screen
-                      },
-                      child: const Text(AppStrings.viewScore),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
+                  ),
+                );
+              },
+            ),
+
+            // Show the error or open the score screen after submit
+            BlocListener<ExamViewModel, ExamState>(
+              listenWhen: (previous, current) =>
+                  previous.checkResultState != current.checkResultState,
+              listener: (context, state) {
+                final checkResultState = state.checkResultState;
+
+                if (checkResultState.errMsg != null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(checkResultState.errMsg!)),
+                  );
+                  return;
+                }
+
+                if (checkResultState.data != null) {
+                  // Replace the exam screen so back does not return to it
+                  Navigator.pushReplacementNamed(
+                    context,
+                    AppRoutes.score,
+                    arguments: (exam: exam, result: checkResultState.data!),
+                  );
+                }
+              },
+            ),
+          ],
           child: SafeArea(
             child: BlocBuilder<ExamViewModel, ExamState>(
               // Only decides between error, loading, empty and the questions
@@ -196,7 +232,8 @@ class ExamView extends StatelessWidget {
                                 return AnswerOptionTile(
                                   text: answer.text,
                                   isSelected: selectedKeys.contains(answer.key),
-                                  isMultipleChoice: question.type.isMultipleChoice,
+                                  isMultipleChoice:
+                                      question.type.isMultipleChoice,
                                   onTap: () => context
                                       .read<ExamViewModel>()
                                       .onEvent(SelectAnswerEvent(answer.key)),
@@ -212,13 +249,20 @@ class ExamView extends StatelessWidget {
                       BlocBuilder<ExamViewModel, ExamState>(
                         buildWhen: (previous, current) =>
                             previous.currentIndex != current.currentIndex ||
-                            previous.selectedAnswers != current.selectedAnswers,
+                            previous.selectedAnswers !=
+                                current.selectedAnswers ||
+                            previous.checkResultState !=
+                                current.checkResultState,
                         builder: (context, state) {
+                          final bool isSubmitting =
+                              state.checkResultState.isLoading;
+
                           return Row(
                             children: [
                               Expanded(
                                 child: OutlinedButton(
-                                  onPressed: state.currentIndex == 0
+                                  onPressed:
+                                      state.currentIndex == 0 || isSubmitting
                                       ? null
                                       : () => context
                                             .read<ExamViewModel>()
@@ -229,8 +273,10 @@ class ExamView extends StatelessWidget {
                               const SizedBox(width: 16),
                               Expanded(
                                 child: ElevatedButton(
-                                  // Disabled until the user chooses an answer
-                                  onPressed: state.isCurrentQuestionAnswered
+                                  // Disabled until an answer is chosen, and while submitting
+                                  onPressed:
+                                      state.isCurrentQuestionAnswered &&
+                                          !isSubmitting
                                       ? () => context
                                             .read<ExamViewModel>()
                                             .onEvent(
@@ -239,11 +285,19 @@ class ExamView extends StatelessWidget {
                                                   : NextQuestionEvent(),
                                             )
                                       : null,
-                                  child: Text(
-                                    state.isLastQuestion
-                                        ? AppStrings.submit
-                                        : AppStrings.next,
-                                  ),
+                                  child: isSubmitting
+                                      ? const SizedBox(
+                                          height: 20,
+                                          width: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                          ),
+                                        )
+                                      : Text(
+                                          state.isLastQuestion
+                                              ? AppStrings.submit
+                                              : AppStrings.next,
+                                        ),
                                 ),
                               ),
                             ],
