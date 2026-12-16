@@ -4,7 +4,6 @@ import 'package:exam_app_elevate/features/profile/domain/entity/profile_entity.d
 
 abstract interface class ProfileRepo {
   Future<BaseResponse<ProfileEntity>> getProfileData();
-  Future<BaseResponse<ProfileEntity>> updateProfile(
-    ProfileData newProfileData,
-  );
+  Future<BaseResponse<void>> logout();
+  Future<BaseResponse<ProfileEntity>> updateProfile(ProfileData newProfileData);
 }

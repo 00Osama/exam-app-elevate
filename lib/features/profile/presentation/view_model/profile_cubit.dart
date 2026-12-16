@@ -1,20 +1,27 @@
 import 'package:exam_app_elevate/Config/base_response/base_response.dart';
+import 'package:exam_app_elevate/core/constants/app_storage_keys.dart';
 import 'package:exam_app_elevate/features/profile/data/models/profile_data.dart';
 import 'package:exam_app_elevate/features/profile/domain/entity/profile_entity.dart';
 import 'package:exam_app_elevate/features/profile/domain/use_cases/get_profile_data_use_case.dart';
+import 'package:exam_app_elevate/features/profile/domain/use_cases/logout_use_case.dart';
 import 'package:exam_app_elevate/features/profile/domain/use_cases/update_profile_use_case.dart';
 import 'package:exam_app_elevate/features/profile/presentation/view_model/profile_intent.dart';
 import 'package:exam_app_elevate/features/profile/presentation/view_model/profile_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
 class ProfileCubit extends Cubit<ProfileStates> {
-  ProfileCubit(this._getProfileDataUseCase, this._updateProfileUseCase)
-    : super(const ProfileStates());
+  ProfileCubit(
+    this._getProfileDataUseCase,
+    this._updateProfileUseCase, {
+    required this._logoutUseCase,
+  }) : super(const ProfileStates());
 
   final GetProfileDataUseCase _getProfileDataUseCase;
   final UpdateProfileUseCase _updateProfileUseCase;
+  final LogoutUseCase _logoutUseCase;
 
   Future<void> handleIntent(ProfileIntent intent) async {
     switch (intent) {
@@ -22,6 +29,8 @@ class ProfileCubit extends Cubit<ProfileStates> {
         await _getProfileData();
       case UpdateProfileIntent():
         await _updateProfile(intent.profileData);
+      case LogoutIntent():
+        await _logout();
     }
   }
 
@@ -35,7 +44,6 @@ class ProfileCubit extends Cubit<ProfileStates> {
     );
 
     final response = await _getProfileDataUseCase.getProfileData();
-
     if (isClosed) return;
 
     switch (response) {
@@ -59,6 +67,45 @@ class ProfileCubit extends Cubit<ProfileStates> {
           ),
         );
     }
+  }
+
+  Future<void> _logout() async {
+    if (state.logout.isLoading) return;
+
+    emit(
+      state.copyWith(
+        logout: state.logout.copyWith(isLoading: true, errMsg: null),
+      ),
+    );
+
+    final response = await _logoutUseCase.logout();
+
+    if (isClosed) return;
+
+    switch (response) {
+      case SuccessBaseResponse<void>():
+        emit(
+          state.copyWith(
+            logout: state.logout.copyWith(isLoading: false, clearError: true),
+          ),
+        );
+        _clearToken();
+      case ErrorBaseResponse<void>():
+        emit(
+          state.copyWith(
+            logout: state.logout.copyWith(
+              isLoading: false,
+              errMsg: response.errMessage,
+            ),
+          ),
+        );
+    }
+  }
+
+  Future<void> _clearToken() async {
+    final FlutterSecureStorage storage = FlutterSecureStorage();
+    await storage.delete(key: StorageKeys.token);
+    await storage.delete(key: StorageKeys.rememberMe);
   }
 
   Future<void> _updateProfile(ProfileData profileData) async {

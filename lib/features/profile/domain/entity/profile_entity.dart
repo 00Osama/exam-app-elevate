@@ -9,8 +9,8 @@ class ProfileEntity extends Equatable {
   final String phone;
   final String role;
   final bool isVerified;
-  final DateTime createdAt;
-  final DateTime passwordChangedAt;
+  final DateTime? createdAt;
+  final DateTime? passwordChangedAt;
 
   const ProfileEntity({
     required this.id,

@@ -4,26 +4,26 @@ part 'user.g.dart';
 
 @JsonSerializable()
 class User {
-  @JsonKey(name: "_id")
+  @JsonKey(name: "_id", defaultValue: "")
   final String id;
-  @JsonKey(name: "username")
+  @JsonKey(name: "username", defaultValue: "")
   final String username;
-  @JsonKey(name: "firstName")
+  @JsonKey(name: "firstName", defaultValue: "")
   final String firstName;
-  @JsonKey(name: "lastName")
+  @JsonKey(name: "lastName", defaultValue: "")
   final String lastName;
-  @JsonKey(name: "email")
+  @JsonKey(name: "email", defaultValue: "")
   final String email;
-  @JsonKey(name: "phone")
+  @JsonKey(name: "phone", defaultValue: "")
   final String phone;
-  @JsonKey(name: "role")
+  @JsonKey(name: "role", defaultValue: "")
   final String role;
-  @JsonKey(name: "isVerified")
+  @JsonKey(name: "isVerified", defaultValue: false)
   final bool isVerified;
   @JsonKey(name: "createdAt")
-  final DateTime createdAt;
+  final DateTime? createdAt;
   @JsonKey(name: "passwordChangedAt")
-  final DateTime passwordChangedAt;
+  final DateTime? passwordChangedAt;
 
   User({
     required this.id,

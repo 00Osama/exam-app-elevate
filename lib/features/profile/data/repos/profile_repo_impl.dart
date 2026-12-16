@@ -3,17 +3,18 @@ import 'package:exam_app_elevate/features/profile/data/data_source/profile_remot
 import 'package:exam_app_elevate/features/profile/data/models/profile_data.dart';
 import 'package:exam_app_elevate/features/profile/domain/entity/profile_entity.dart';
 import 'package:exam_app_elevate/features/profile/domain/repos/profile_repo.dart';
+import 'package:exam_app_elevate/features/auth/login/data/data_sources/local/sign_in_local_data_source.dart';
 import 'package:injectable/injectable.dart';
 
 @Injectable(as: ProfileRepo)
 class ProfileDataRepoImpl implements ProfileRepo {
-  ProfileDataRepoImpl(this.profileRemoteDataSource);
+  ProfileDataRepoImpl(this.profileRemoteDataSource, this.signInLocalDataSource);
   final ProfileRemoteDataSource profileRemoteDataSource;
+  final SignInLocalDataSource signInLocalDataSource;
 
   @override
   Future<BaseResponse<ProfileEntity>> getProfileData() async {
     final response = await profileRemoteDataSource.getProfileData();
-
     switch (response) {
       case SuccessBaseResponse<ProfileData>():
         return SuccessBaseResponse<ProfileEntity>(
@@ -24,6 +25,11 @@ class ProfileDataRepoImpl implements ProfileRepo {
           response.errMessage,
         );
     }
+  }
+
+  @override
+  Future<BaseResponse<void>> logout() async {
+    return await profileRemoteDataSource.logout();
   }
 
   @override

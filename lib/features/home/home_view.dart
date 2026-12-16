@@ -1,5 +1,6 @@
 import 'package:exam_app_elevate/core/widgets/app_bottom_nav_bar.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view/explore_view.dart';
+import 'package:exam_app_elevate/features/profile/presentation/views/profile_view.dart';
 import 'package:flutter/material.dart';
 
 class HomeView extends StatefulWidget {
@@ -30,7 +31,7 @@ class _HomeViewState extends State<HomeView> {
             children: const [
               ExploreView(),
               SizedBox(), // TODO: ResultView
-              SizedBox(), // TODO: ProfileView
+              ProfileView(),
             ],
           ),
           bottomNavigationBar: AppBottomNavBar(

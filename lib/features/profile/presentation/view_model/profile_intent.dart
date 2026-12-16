@@ -4,12 +4,10 @@ sealed class ProfileIntent {}
 
 class GetProfileDataIntent extends ProfileIntent {}
 
-typedef GetProfileIntent = GetProfileDataIntent;
+class LogoutIntent extends ProfileIntent {}
 
 class UpdateProfileIntent extends ProfileIntent {
   UpdateProfileIntent(this.profileData);
 
   final ProfileData profileData;
 }
-
-typedef UpdateProfileDataIntent = UpdateProfileIntent;

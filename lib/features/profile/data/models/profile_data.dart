@@ -17,7 +17,7 @@ String getProfileDataToJson(ProfileData data) => json.encode(data.toJson());
 
 @JsonSerializable()
 class ProfileData {
-  @JsonKey(name: "message")
+  @JsonKey(name: "message", defaultValue: "")
   final String message;
   @JsonKey(name: "user")
   final User user;

@@ -16,9 +16,12 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
   }
 
   @override
-  Future<BaseResponse<ProfileData>> updateProfile(
-    ProfileData newProfileData,
-  ) {
+  Future<BaseResponse<void>> logout() {
+    return safeApiCall<void>(() => apiClient.logout());
+  }
+
+  @override
+  Future<BaseResponse<ProfileData>> updateProfile(ProfileData newProfileData) {
     return safeApiCall<ProfileData>(
       () => apiClient.updateProfile(newProfileData),
     );

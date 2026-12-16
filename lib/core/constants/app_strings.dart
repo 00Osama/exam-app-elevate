@@ -29,9 +29,12 @@ abstract class AppStrings {
   static const String passwordRequired = 'Password is required';
   // Sign up validation
   static const String usernameRequired = 'Username is required';
+  static const String usernameNotValid =
+      'Username must be 3–20 letters, numbers, or underscores';
   static const String nameRequired = 'This field is required';
+  static const String nameNotValid = 'Enter a valid name';
   static const String phoneRequired = 'Phone is required';
-  static const String phoneNotValid = 'Phone number is not valid';
+  static const String phoneNotValid = 'Enter a valid Egyptian phone number';
   static const String passwordsNotMatch = 'Passwords do not match';
 
   // Exam card
@@ -43,7 +46,7 @@ abstract class AppStrings {
   // Bottom navigation
   static const String explore = 'Explore';
   static const String result = 'Result';
-  static const String profile = 'Profile';
+  static const String profile = ' Profile';
 
   // Error view
   static const String retry = 'Retry';
@@ -92,4 +95,15 @@ abstract class AppStrings {
   // data source behviour
   static const String test = 'test';
   static const String prod = 'prod';
+
+  // profile
+  static const String profileTitle = 'Profile';
+  static const String updateProfile = 'Update Profile';
+  static const String phone = 'Phone';
+  static const String logout = 'Logout';
+  static const String logoutConfirmationTitle = 'Confirm Logout';
+  static const String logoutConfirmationMessage =
+      'Are you sure you want to logout?';
+  static const String logoutConfirm = 'Logout';
+  static const String cancel = 'Cancel';
 }

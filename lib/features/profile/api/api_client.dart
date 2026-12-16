@@ -16,6 +16,9 @@ abstract class ProfileApiClient {
   @GET(AppEndPoints.profileData)
   Future<ProfileData> getProfileData();
 
+  @GET(AppEndPoints.logout)
+  Future<void> logout();
+
   @PUT(AppEndPoints.editProfile)
   Future<ProfileData> updateProfile(@Body() ProfileData profileData);
 }

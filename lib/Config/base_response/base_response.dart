@@ -1,5 +1,7 @@
 import 'dart:developer';
+
 import 'package:dio/dio.dart';
+
 import '../constants/api_constant.dart';
 
 sealed class BaseResponse<T> {
@@ -19,14 +21,15 @@ class ErrorBaseResponse<T> extends BaseResponse<T> {
   const ErrorBaseResponse.fromErrorMsg(this.errMessage) : statusCode = null;
 
   ErrorBaseResponse({Object? errorObj})
-      : errMessage = errorObj == null
-      ? ApiConstant.genericErrorMsg
-      : _getErrorMsg(errorObj),
-        statusCode = errorObj is DioException
-            ? errorObj.response?.statusCode
-            : null;
+    : errMessage = errorObj == null
+          ? ApiConstant.genericErrorMsg
+          : _getErrorMsg(errorObj),
+      statusCode = errorObj is DioException
+          ? errorObj.response?.statusCode
+          : null;
 
   static String _getErrorMsg(Object error) {
+    log('ErrorBaseResponse: $error', name: "ErrorBaseResponse");
     log(error.toString(), name: "ErrorBaseResponse");
 
     if (error is! DioException) return ApiConstant.genericErrorMsg;
@@ -41,7 +44,7 @@ class ErrorBaseResponse<T> extends BaseResponse<T> {
       case DioExceptionType.cancel:
         return "Request cancelled";
       case DioExceptionType.badResponse:
-      //the message the server sent, if there is one
+        //the message the server sent, if there is one
         final serverMsg = _extractServerMsg(error.response?.data);
         if (serverMsg != null) return serverMsg;
         //otherwise a message based on the status code
