@@ -109,4 +109,5 @@ static const String viewScore = 'View score';
   static const String showResults = 'Show results';
   static const String startAgain = 'Start again';
   static const String answers = 'Answers';
+  static const String results = 'Results';
 }
