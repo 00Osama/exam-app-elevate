@@ -1,9 +1,11 @@
 import 'dart:developer';
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/features/default_navigation_screen.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/check_result_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/subject_entity.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view/exam_questions_view.dart';
+import 'package:exam_app_elevate/features/exam/presentation/view/score_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view/start_exam_view.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view/subjects_exams_view.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/view_model/forget_password_view_model.dart';
@@ -60,6 +62,13 @@ abstract class AppRouter {
       case AppRoutes.exam:
         final ExamEntity exam = settings.arguments as ExamEntity;
         return MaterialPageRoute(builder: (_) => ExamView(exam: exam));
+      case AppRoutes.score:
+        // The exam to start again, and the result from the check API
+        final args =
+            settings.arguments as ({ExamEntity exam, CheckResultEntity result});
+        return MaterialPageRoute(
+          builder: (_) => ScoreView(exam: args.exam, result: args.result),
+        );
       default:
         return MaterialPageRoute(builder: (_) => const DefaultView());
     }

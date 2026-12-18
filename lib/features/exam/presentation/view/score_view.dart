@@ -1,0 +1,100 @@
+import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
+import 'package:exam_app_elevate/core/constants/app_strings.dart';
+import 'package:exam_app_elevate/core/theme/app_colors.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/check_result_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
+import 'package:exam_app_elevate/features/exam/presentation/widgets/score_count_row.dart';
+import 'package:flutter/material.dart';
+
+class ScoreView extends StatelessWidget {
+  final ExamEntity exam;
+  final CheckResultEntity result;
+
+  const ScoreView({super.key, required this.exam, required this.result});
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    // The score circle is about a quarter of the screen width
+    final double circleSize = MediaQuery.sizeOf(context).width * 0.27;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text(AppStrings.examScore)),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(AppStrings.yourScore, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 16),
+
+              Row(
+                children: [
+                  // Blue for the correct part, red for the rest
+                  SizedBox(
+                    width: circleSize,
+                    height: circleSize,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        CircularProgressIndicator(
+                          value: result.percentage / 100,
+                          strokeWidth: 6,
+                          color: AppColors.primary,
+                          backgroundColor: AppColors.error,
+                        ),
+                        Center(
+                          child: Text(
+                            '${result.percentage}%',
+                            style: theme.textTheme.titleMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 24),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        ScoreCountRow(
+                          label: AppStrings.correct,
+                          count: result.correct,
+                          color: AppColors.primary,
+                        ),
+                        const SizedBox(height: 12),
+                        ScoreCountRow(
+                          label: AppStrings.incorrect,
+                          count: result.wrong,
+                          color: AppColors.error,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 56),
+
+              ElevatedButton(
+                // TODO: go to the results screen with the result
+                onPressed: () {},
+                child: const Text(AppStrings.showResults),
+              ),
+              const SizedBox(height: 16),
+
+              OutlinedButton(
+                // Start the same exam from the beginning
+                onPressed: () => Navigator.pushReplacementNamed(
+                  context,
+                  AppRoutes.exam,
+                  arguments: exam,
+                ),
+                child: const Text(AppStrings.startAgain),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

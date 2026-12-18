@@ -1,7 +1,11 @@
 import 'dart:async';
 
 import 'package:exam_app_elevate/config/base_response/base_response.dart';
+import 'package:exam_app_elevate/config/base_state/base_state.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/check_answers_param.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/check_result_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/question_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/use_cases/check_answers_use_case.dart';
 import 'package:exam_app_elevate/features/exam/domain/use_cases/get_all_questions_use_case.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_events.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view_model/exam_states.dart';
@@ -12,11 +16,12 @@ import 'package:injectable/injectable.dart';
 @injectable
 class ExamViewModel extends Cubit<ExamState> {
   final GetAllQuestionsUseCase _getAllQuestionsUseCase;
+  final CheckAnswersUseCase _checkAnswersUseCase;
 
   // Counts down every second while the exam is running
   Timer? _timer;
 
-  ExamViewModel(this._getAllQuestionsUseCase) : super(const ExamState());
+  ExamViewModel(this._getAllQuestionsUseCase,this._checkAnswersUseCase) : super(const ExamState());
 
   // The only entry point for the view
   void onEvent(ExamEvents event) {
@@ -43,6 +48,8 @@ class ExamViewModel extends Cubit<ExamState> {
     emit(
       state.copyWith(
         questionsState: state.questionsState.copyWith(isLoading: true),
+         //keep the exam time to know how long the user took
+          examTime: examTime,
       ),
     );
 
@@ -112,13 +119,34 @@ class ExamViewModel extends Cubit<ExamState> {
     });
   }
 
-  void _submitExam() {
-    // Stop the timer first, so the time out does not show after submit
+  Future<void> _submitExam() async {
+    // Do not send the answers twice, submit and time out together
+    if (state.checkResultState.isLoading) return;
+
     _timer?.cancel();
 
-    // TODO: send state.selectedAnswers to the check API
-  }
+    emit(state.copyWith(checkResultState: const BaseState(isLoading: true)));
 
+    final BaseResponse<CheckResultEntity> response = await _checkAnswersUseCase(
+      CheckAnswersParams(
+        selectedAnswers: state.selectedAnswers,
+        time: state.takenMinutes,
+      ),
+    );
+
+    if (isClosed) return;
+
+    switch (response) {
+      case SuccessBaseResponse<CheckResultEntity>():
+        emit(state.copyWith(checkResultState: BaseState(data: response.data)));
+      case ErrorBaseResponse<CheckResultEntity>():
+        emit(
+          state.copyWith(
+            checkResultState: BaseState(errMsg: response.errMessage),
+          ),
+        );
+    }
+  }
   // Stop the timer when the screen is closed
   @override
   Future<void> close() {

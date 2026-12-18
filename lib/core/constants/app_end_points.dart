@@ -30,4 +30,5 @@ static const String singleSubject = "$_subjects/{id}";
   /// Exams / Questions
   static const String exams = _exams;
   static const String questions = _questions;
-}
+  static const String checkQuestions = '$questions/check';
+  }
