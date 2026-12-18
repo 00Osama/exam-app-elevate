@@ -37,8 +37,9 @@ class QuestionResultModel {
     return QuestionResultEntity(
       questionId: questionId ?? '',
       question: question ?? '',
-      incorrectAnswer: incorrectAnswer,
-      correctAnswer: correctAnswer ?? '',
+      // Split "A3,A1" into a list of keys
+      incorrectAnswers: incorrectAnswer?.split(',') ?? [],
+      correctAnswers: correctAnswer?.split(',') ?? [],
     );
   }
 }

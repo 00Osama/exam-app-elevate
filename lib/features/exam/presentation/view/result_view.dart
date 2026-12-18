@@ -58,11 +58,14 @@ class RestultsView extends StatelessWidget {
                         child: AnswerResultTile(
                           text: answer.text,
                           isMultipleChoice: question.type.isMultipleChoice,
-                          // Green for the right answer, red for the user's
-                          // wrong answer, and normal for the rest
-                          status: answer.key == questionResult.correctAnswer
+                          // Green if it is one of the right answers, red if the
+                          // user chose it and it is wrong, normal for the rest
+                          status:
+                              questionResult.correctAnswers.contains(answer.key)
                               ? AnswerResultStatus.correct
-                              : answer.key == questionResult.incorrectAnswer
+                              : questionResult.incorrectAnswers.contains(
+                                  answer.key,
+                                )
                               ? AnswerResultStatus.wrong
                               : AnswerResultStatus.none,
                         ),
