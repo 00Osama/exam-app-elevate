@@ -127,11 +127,10 @@ class ExamViewModel extends Cubit<ExamState> {
 
     emit(state.copyWith(checkResultState: const BaseState(isLoading: true)));
 
-    final BaseResponse<CheckResultEntity> response = await _checkAnswersUseCase(
-      CheckAnswersParams(
-        selectedAnswers: state.selectedAnswers,
-        time: state.takenMinutes,
-      ),
+      final BaseResponse<CheckResultEntity> response = await _checkAnswersUseCase(
+      questions: state.questionsState.data ?? [],
+      selectedAnswers: state.selectedAnswers,
+      time: state.takenMinutes,
     );
 
     if (isClosed) return;

@@ -103,17 +103,14 @@ class ExamRepositoryImpl implements ExamRepository {
   Future<BaseResponse<CheckResultEntity>> checkAnswers({
     required CheckAnswersParams param,
   }) async {
-    // Build the API body from the domain params
+    // Map the domain params to the API body
     final CheckAnswersRequest request = CheckAnswersRequest(
       answers: param.selectedAnswers.entries
-      // Skip questions the user selected then deselected
-          .where((question) => question.value.isNotEmpty)
           .map(
             (question) => CheckAnswerRequest(
               questionId: question.key,
-              // The API takes one answer for each question
-              // TODO : will be changed if the multiple choice has another way to handle
-              correct: question.value.first,
+              // More than one answer is sent as one string, like "A3,A1"
+              correct: question.value.join(','),
             ),
           )
           .toList(),
