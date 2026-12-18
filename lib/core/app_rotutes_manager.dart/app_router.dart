@@ -63,19 +63,26 @@ abstract class AppRouter {
               StartExamView(subjectName: args.subjectName, exam: args.exam),
         );
       case AppRoutes.exam:
-        final ExamEntity exam = settings.arguments as ExamEntity;
-        return MaterialPageRoute(builder: (_) => ExamView(exam: exam));
-      case AppRoutes.score:
-        // The exam to start again, its questions, and the check result
+        // The subject name and the exam sent from the start exam screen
+        final args =
+            settings.arguments as ({String subjectName, ExamEntity exam});
+        return MaterialPageRoute(
+          builder: (_) =>
+              ExamView(subjectName: args.subjectName, exam: args.exam),
+        );
+          case AppRoutes.score:
+        // The subject and exam to start again, the questions, and the result
         final args =
             settings.arguments
                 as ({
+                  String subjectName,
                   ExamEntity exam,
                   List<QuestionEntity> questions,
                   CheckResultEntity result,
                 });
         return MaterialPageRoute(
           builder: (_) => ScoreView(
+            subjectName: args.subjectName,
             exam: args.exam,
             questions: args.questions,
             result: args.result,

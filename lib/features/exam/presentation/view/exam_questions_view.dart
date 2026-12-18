@@ -15,8 +15,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ExamView extends StatelessWidget {
   final ExamEntity exam;
+    final String subjectName;
 
-  const ExamView({super.key, required this.exam});
+  const ExamView({super.key, required this.exam, required this.subjectName});
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +104,10 @@ class ExamView extends StatelessWidget {
                               Navigator.pop(dialogContext);
                               // The submit listener opens the score screen
                               context.read<ExamViewModel>().onEvent(
-                                SubmitExamEvent(),
+                                SubmitExamEvent(
+                                  exam: exam,
+                                  subjectName: subjectName,
+                                ),
                               );
                             },
                             child: const Text(AppStrings.viewScore),
@@ -136,6 +140,7 @@ class ExamView extends StatelessWidget {
                     context,
                     AppRoutes.score,
                     arguments: (
+                      subjectName: subjectName,
                       exam: exam,
                       questions: state.questionsState.data!,
                       result: checkResultState.data!,
@@ -286,8 +291,11 @@ class ExamView extends StatelessWidget {
                                             .read<ExamViewModel>()
                                             .onEvent(
                                               state.isLastQuestion
-                                                  ? SubmitExamEvent()
-                                                  : NextQuestionEvent(),
+                                                ? SubmitExamEvent(
+                                                    exam: exam,
+                                                    subjectName: subjectName,
+                                                  )
+                                                : NextQuestionEvent(),
                                             )
                                       : null,
                                   child: isSubmitting

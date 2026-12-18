@@ -1,9 +1,8 @@
 import 'dart:async';
-
 import 'package:exam_app_elevate/config/base_response/base_response.dart';
 import 'package:exam_app_elevate/config/base_state/base_state.dart';
-import 'package:exam_app_elevate/features/exam/domain/entity/check_answers_param.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/check_result_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/question_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/use_cases/check_answers_use_case.dart';
 import 'package:exam_app_elevate/features/exam/domain/use_cases/get_all_questions_use_case.dart';
@@ -39,8 +38,8 @@ class ExamViewModel extends Cubit<ExamState> {
         if (state.currentIndex > 0) {
           emit(state.copyWith(currentIndex: state.currentIndex - 1));
         }
-      case SubmitExamEvent():
-        _submitExam();
+            case SubmitExamEvent():
+        _submitExam(event.exam, event.subjectName);
     }
   }
 
@@ -119,7 +118,7 @@ class ExamViewModel extends Cubit<ExamState> {
     });
   }
 
-  Future<void> _submitExam() async {
+  Future<void> _submitExam(ExamEntity exam, String subjectName) async {  
     // Do not send the answers twice, submit and time out together
     if (state.checkResultState.isLoading) return;
 
@@ -127,7 +126,9 @@ class ExamViewModel extends Cubit<ExamState> {
 
     emit(state.copyWith(checkResultState: const BaseState(isLoading: true)));
 
-      final BaseResponse<CheckResultEntity> response = await _checkAnswersUseCase(
+       final BaseResponse<CheckResultEntity> response = await _checkAnswersUseCase(
+      exam: exam,
+      subjectName: subjectName,
       questions: state.questionsState.data ?? [],
       selectedAnswers: state.selectedAnswers,
       time: state.takenMinutes,

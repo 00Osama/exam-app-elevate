@@ -8,20 +8,23 @@ import 'package:exam_app_elevate/features/exam/presentation/widgets/score_count_
 import 'package:flutter/material.dart';
 
 class ScoreView extends StatelessWidget {
+  final String subjectName;
   final ExamEntity exam;
-  final CheckResultEntity result;
   final List<QuestionEntity> questions;
+  final CheckResultEntity result;
 
   const ScoreView({
     super.key,
+    required this.subjectName,
     required this.exam,
-    required this.result,
     required this.questions,
+    required this.result,
   });
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
+
     // The score circle is about a quarter of the screen width
     final double circleSize = MediaQuery.sizeOf(context).width * 0.27;
 
@@ -43,7 +46,7 @@ class ScoreView extends StatelessWidget {
                     width: circleSize,
                     height: circleSize,
                     child: Stack(
-                       // The circle takes the full size of the SizedBox
+                      // The circle takes the full size of the SizedBox
                       fit: StackFit.expand,
                       children: [
                         CircularProgressIndicator(
@@ -86,6 +89,7 @@ class ScoreView extends StatelessWidget {
               const SizedBox(height: 56),
 
               ElevatedButton(
+                // Open the results screen with the questions and the result
                 onPressed: () => Navigator.pushNamed(
                   context,
                   AppRoutes.results,
@@ -100,7 +104,7 @@ class ScoreView extends StatelessWidget {
                 onPressed: () => Navigator.pushReplacementNamed(
                   context,
                   AppRoutes.exam,
-                  arguments: exam,
+                  arguments: (subjectName: subjectName, exam: exam),
                 ),
                 child: const Text(AppStrings.startAgain),
               ),
