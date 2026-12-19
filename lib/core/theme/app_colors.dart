@@ -14,4 +14,6 @@ abstract class AppColors {
   static const Color selectedOption = Color(0xFFCCD7EB);   // selected answer option
   static const Color success = Color(0xFF11CE19);
   static const Color verificationBorder = Color(0xFF9AA9C1);
+    static const Color successBackground = Color(0xFFCAF9CC);
+  static const Color errorBackground = Color(0xFFF8D2D2);
 }

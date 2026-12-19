@@ -1,9 +1,12 @@
 import 'package:exam_app_elevate/config/base_response/base_response.dart';
+import 'package:exam_app_elevate/config/constants/api_constant.dart';
+import 'package:exam_app_elevate/features/exam/data/data_sources/local/exam_local_data_source.dart';
 import 'package:exam_app_elevate/features/exam/data/data_sources/remote/exam_remote_data_source.dart';
 import 'package:exam_app_elevate/features/exam/data/models/check_answer_request.dart';
 import 'package:exam_app_elevate/features/exam/data/models/check_answers_request.dart';
 import 'package:exam_app_elevate/features/exam/data/models/check_answers_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/exams_on_subject_response.dart';
+import 'package:exam_app_elevate/features/exam/data/models/local_models/saved_exam_result_local_model.dart';
 import 'package:exam_app_elevate/features/exam/data/models/questions_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_by_id_response.dart';
 import 'package:exam_app_elevate/features/exam/data/models/subject_response.dart';
@@ -11,6 +14,7 @@ import 'package:exam_app_elevate/features/exam/domain/entity/check_answers_param
 import 'package:exam_app_elevate/features/exam/domain/entity/check_result_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/exam_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/question_entity.dart';
+import 'package:exam_app_elevate/features/exam/domain/entity/saved_exam_result_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/entity/subject_entity.dart';
 import 'package:exam_app_elevate/features/exam/domain/repository/exam_repository.dart';
 import 'package:injectable/injectable.dart';
@@ -18,7 +22,9 @@ import 'package:injectable/injectable.dart';
 @Injectable(as: ExamRepository)
 class ExamRepositoryImpl implements ExamRepository {
   final ExamRemoteDataSource _examRemoteDataSource;
-  ExamRepositoryImpl(this._examRemoteDataSource);
+  final ExamLocalDataSource _examLocalDataSource;
+
+  ExamRepositoryImpl(this._examRemoteDataSource, this._examLocalDataSource);
   @override
   Future<BaseResponse<List<SubjectEntity>>> getAllSubjects() async {
     //1- get response from data source
@@ -103,17 +109,14 @@ class ExamRepositoryImpl implements ExamRepository {
   Future<BaseResponse<CheckResultEntity>> checkAnswers({
     required CheckAnswersParams param,
   }) async {
-    // Build the API body from the domain params
+    // Map the domain params to the API body
     final CheckAnswersRequest request = CheckAnswersRequest(
       answers: param.selectedAnswers.entries
-      // Skip questions the user selected then deselected
-          .where((question) => question.value.isNotEmpty)
           .map(
             (question) => CheckAnswerRequest(
               questionId: question.key,
-              // The API takes one answer for each question
-              // TODO : will be changed if the multiple choice has another way to handle
-              correct: question.value.first,
+              // More than one answer is sent as one string, like "A3,A1"
+              correct: question.value.join(','),
             ),
           )
           .toList(),
@@ -122,12 +125,47 @@ class ExamRepositoryImpl implements ExamRepository {
 
     final BaseResponse<CheckAnswersResponse> response =
         await _examRemoteDataSource.checkAnswers(request);
-
     switch (response) {
       case SuccessBaseResponse<CheckAnswersResponse>():
-        return SuccessBaseResponse<CheckResultEntity>(data: response.data.toDomain());
+        return SuccessBaseResponse<CheckResultEntity>(
+          data: response.data.toDomain(),
+        );
       case ErrorBaseResponse<CheckAnswersResponse>():
-        return ErrorBaseResponse<CheckResultEntity>.fromErrorMsg(response.errMessage);
+        return ErrorBaseResponse<CheckResultEntity>.fromErrorMsg(
+          response.errMessage,
+        );
+    }
+  }
+
+  @override
+  Future<void> saveExamResult(SavedExamResultEntity result) async {
+    try {
+      // Entity to local model, then save it in Hive
+      await _examLocalDataSource.saveExamResult(
+        SavedExamResultLocalModel.fromEntity(result),
+      );
+    } catch (_) {
+      // A failed save must not stop the user from seeing the score,
+      // the exam only will not show in the results list
+    }
+  }
+
+  @override
+  Future<BaseResponse<List<SavedExamResultEntity>>> getSavedResults() async {
+    try {
+      // Get the saved results from Hive
+      final List<SavedExamResultLocalModel> results = _examLocalDataSource
+          .getSavedResults();
+
+      // Local models to entities
+      return SuccessBaseResponse<List<SavedExamResultEntity>>(
+        data: results.map((result) => result.toDomain()).toList(),
+      );
+    } catch (_) {
+      // If reading fails, return an error response so the results list can show an error message
+      return ErrorBaseResponse<List<SavedExamResultEntity>>.fromErrorMsg(
+        ApiConstant.genericErrorMsg,
+      );
     }
   }
 }

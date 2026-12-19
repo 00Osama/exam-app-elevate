@@ -4,23 +4,24 @@ class QuestionResultEntity extends Equatable {
   final String questionId;
   final String question;
 
-  // The answer the user chose, null when the question is correct
-  final String? incorrectAnswer;
+  // The keys the user chose, empty when the question is correct
+  final List<String> incorrectAnswers;
 
-  final String correctAnswer;
+  // The right keys, more than one for multiple choice
+  final List<String> correctAnswers;
 
   const QuestionResultEntity({
     required this.questionId,
     required this.question,
-    required this.correctAnswer,
-    this.incorrectAnswer,
+    required this.incorrectAnswers,
+    required this.correctAnswers,
   });
 
   @override
   List<Object?> get props => [
     questionId,
     question,
-    incorrectAnswer,
-    correctAnswer,
+    incorrectAnswers,
+    correctAnswers,
   ];
 }

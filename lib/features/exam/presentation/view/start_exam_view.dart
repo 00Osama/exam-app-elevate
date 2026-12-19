@@ -82,7 +82,8 @@ class StartExamView extends StatelessWidget {
               onPressed: () => Navigator.pushReplacementNamed(
                 context,
                 AppRoutes.exam,
-                arguments: exam,
+                arguments: (subjectName: subjectName, exam: exam),
+
               ),
               child: const Text(AppStrings.start),
             ),
