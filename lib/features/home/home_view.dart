@@ -1,5 +1,6 @@
 import 'package:exam_app_elevate/core/widgets/app_bottom_nav_bar.dart';
 import 'package:exam_app_elevate/features/exam/presentation/view/explore_view.dart';
+import 'package:exam_app_elevate/features/exam/presentation/view/saved_results_view.dart';
 import 'package:flutter/material.dart';
 
 class HomeView extends StatefulWidget {
@@ -27,10 +28,11 @@ class _HomeViewState extends State<HomeView> {
           // Keeps every tab alive, so switching tabs does not reload them
           body: IndexedStack(
             index: index,
-            children: const [
-              ExploreView(),
-              SizedBox(), // TODO: ResultView
-              SizedBox(), // TODO: ProfileView
+            children: [
+              const ExploreView(),
+              // The results tab reloads by itself when it is selected
+              SavedResultsView(isSelected: index == 1),
+              const SizedBox(), // TODO: ProfileView
             ],
           ),
           bottomNavigationBar: AppBottomNavBar(

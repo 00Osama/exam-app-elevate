@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:exam_app_elevate/core/constants/app_api_constant.dart';
+import 'package:exam_app_elevate/config/constants/api_constant.dart';
 import 'package:exam_app_elevate/core/constants/app_storage_keys.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';

@@ -10,7 +10,7 @@ class CheckAnswersResponse {
   final int? correct;
   final int? wrong;
 
-  // Sent as a string with a percent sign, for example "50%"
+  // Sent as a string with a percent sign, like "50%" or "33.33%"
   final String? total;
 
   @JsonKey(name: 'WrongQuestions')
@@ -27,21 +27,23 @@ class CheckAnswersResponse {
     this.correctQuestions,
   });
 
+  factory CheckAnswersResponse.fromJson(Map<String, dynamic> json) =>
+      _$CheckAnswersResponseFromJson(json);
+
   CheckResultEntity toDomain() {
     return CheckResultEntity(
       correct: correct ?? 0,
       wrong: wrong ?? 0,
-      // The API sends "50%", remove the percent sign and read the number
-      percentage: int.tryParse(total?.replaceAll('%', '') ?? '') ?? 0,
+      // Read the number as a decimal then round it, "33.33%" becomes 33
+      percentage:
+       // double.tryParse reads decimals like "33.33",
+      // then round() turns it into a whole number
+          double.tryParse(total?.replaceAll('%', '') ?? '')?.round() ?? 0,
       wrongQuestions:
-          wrongQuestions?.map((question) => question.toDomain()).toList() ??
-          [],
+          wrongQuestions?.map((question) => question.toDomain()).toList() ?? [],
       correctQuestions:
           correctQuestions?.map((question) => question.toDomain()).toList() ??
           [],
     );
   }
-  
-  factory CheckAnswersResponse.fromJson(Map<String, dynamic> json) =>
-      _$CheckAnswersResponseFromJson(json);
 }

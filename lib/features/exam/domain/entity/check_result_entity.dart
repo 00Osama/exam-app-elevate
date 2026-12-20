@@ -19,6 +19,15 @@ class CheckResultEntity extends Equatable {
     required this.correctQuestions,
   });
 
+  // The result of every answered question, by question id
+  //bec api return the correct answers in list and in correct answers in another list so we need to combine them into one map
+  Map<String, QuestionResultEntity> get questionsById => {
+    // ... (spread) puts the items of both lists into one new list
+    for (final question in [...wrongQuestions, ...correctQuestions])
+      // The question id is the key, and the question result is the value
+      question.questionId: question,
+  };
+
   @override
   List<Object?> get props => [
     correct,
