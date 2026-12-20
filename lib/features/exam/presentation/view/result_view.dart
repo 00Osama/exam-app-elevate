@@ -22,7 +22,6 @@ class RestultsView extends StatelessWidget {
     // The result of every answered question, by question id
     final Map<String, QuestionResultEntity> resultsById = result.questionsById;
 
-    // Unanswered questions are not sent to the API, so they have no result
     final List<QuestionEntity> answeredQuestions = questions
         .where((question) => resultsById.containsKey(question.id))
         .toList();
