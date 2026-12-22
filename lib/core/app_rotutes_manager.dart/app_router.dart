@@ -8,6 +8,8 @@ import 'package:exam_app_elevate/features/splash/spash_view.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/views/reset_password_view.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/views/forget_password_view.dart';
 import 'package:exam_app_elevate/features/forget_password/presentation/views/verification_code_view.dart';
+import 'package:exam_app_elevate/features/profile/presentation/views/change_password_view.dart';
+import 'package:exam_app_elevate/features/profile/presentation/view_model/profile_cubit.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
@@ -34,6 +36,12 @@ abstract class AppRouter {
         return MaterialPageRoute(
           builder: (_) => ResetPasswordView(
             viewModel: settings.arguments as ForgetPasswordViewModel,
+          ),
+        );
+      case AppRoutes.changePassword:
+        return MaterialPageRoute(
+          builder: (_) => ChangePasswordView(
+            viewModel: settings.arguments as ProfileViewModel,
           ),
         );
       default:

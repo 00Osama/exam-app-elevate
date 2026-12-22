@@ -18,11 +18,11 @@ String getProfileDataToJson(ProfileData data) => json.encode(data.toJson());
 @JsonSerializable()
 class ProfileData {
   @JsonKey(name: "message", defaultValue: "")
-  final String message;
+  final String? message;
   @JsonKey(name: "user")
   final User user;
 
-  ProfileData({required this.message, required this.user});
+  ProfileData({this.message, required this.user});
 
   factory ProfileData.fromJson(Map<String, dynamic> json) =>
       _$ProfileDataFromJson(json);
@@ -34,14 +34,14 @@ ProfileEntity mapProfileDataToEntity(ProfileData profileData) {
   final user = profileData.user;
 
   return ProfileEntity(
-    id: user.id,
+    id: user.id!,
     username: user.username,
     firstName: user.firstName,
     lastName: user.lastName,
     email: user.email,
     phone: user.phone,
-    role: user.role,
-    isVerified: user.isVerified,
+    role: user.role!,
+    isVerified: user.isVerified!,
     createdAt: user.createdAt,
     passwordChangedAt: user.passwordChangedAt,
   );

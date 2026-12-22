@@ -4,8 +4,8 @@ part 'user.g.dart';
 
 @JsonSerializable()
 class User {
-  @JsonKey(name: "_id", defaultValue: "")
-  final String id;
+  @JsonKey(name: "_id", defaultValue: "", includeToJson: false)
+  final String? id;
   @JsonKey(name: "username", defaultValue: "")
   final String username;
   @JsonKey(name: "firstName", defaultValue: "")
@@ -16,26 +16,26 @@ class User {
   final String email;
   @JsonKey(name: "phone", defaultValue: "")
   final String phone;
-  @JsonKey(name: "role", defaultValue: "")
-  final String role;
-  @JsonKey(name: "isVerified", defaultValue: false)
-  final bool isVerified;
-  @JsonKey(name: "createdAt")
+  @JsonKey(name: "role", defaultValue: "", includeToJson: false)
+  final String? role;
+  @JsonKey(name: "isVerified", defaultValue: false, includeToJson: false)
+  final bool? isVerified;
+  @JsonKey(name: "createdAt", includeToJson: false)
   final DateTime? createdAt;
-  @JsonKey(name: "passwordChangedAt")
+  @JsonKey(name: "passwordChangedAt", includeToJson: false)
   final DateTime? passwordChangedAt;
 
   User({
-    required this.id,
+    this.id,
     required this.username,
     required this.firstName,
     required this.lastName,
     required this.email,
     required this.phone,
-    required this.role,
-    required this.isVerified,
-    required this.createdAt,
-    required this.passwordChangedAt,
+    this.role,
+    this.isVerified,
+    this.createdAt,
+    this.passwordChangedAt,
   });
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);

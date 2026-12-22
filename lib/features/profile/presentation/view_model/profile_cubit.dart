@@ -1,14 +1,14 @@
 import 'package:exam_app_elevate/Config/base_response/base_response.dart';
-import 'package:exam_app_elevate/core/constants/app_storage_keys.dart';
+import 'package:exam_app_elevate/features/profile/data/models/change_password_request_model.dart';
 import 'package:exam_app_elevate/features/profile/data/models/profile_data.dart';
 import 'package:exam_app_elevate/features/profile/domain/entity/profile_entity.dart';
+import 'package:exam_app_elevate/features/profile/domain/use_cases/change_password_use_case.dart';
 import 'package:exam_app_elevate/features/profile/domain/use_cases/get_profile_data_use_case.dart';
 import 'package:exam_app_elevate/features/profile/domain/use_cases/logout_use_case.dart';
 import 'package:exam_app_elevate/features/profile/domain/use_cases/update_profile_use_case.dart';
 import 'package:exam_app_elevate/features/profile/presentation/view_model/profile_intent.dart';
 import 'package:exam_app_elevate/features/profile/presentation/view_model/profile_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
@@ -17,11 +17,13 @@ class ProfileCubit extends Cubit<ProfileStates> {
     this._getProfileDataUseCase,
     this._updateProfileUseCase, {
     required this._logoutUseCase,
+    required this._changePasswordUseCase,
   }) : super(const ProfileStates());
 
   final GetProfileDataUseCase _getProfileDataUseCase;
   final UpdateProfileUseCase _updateProfileUseCase;
   final LogoutUseCase _logoutUseCase;
+  final ChangePasswordUseCase _changePasswordUseCase;
 
   Future<void> handleIntent(ProfileIntent intent) async {
     switch (intent) {
@@ -31,6 +33,49 @@ class ProfileCubit extends Cubit<ProfileStates> {
         await _updateProfile(intent.profileData);
       case LogoutIntent():
         await _logout();
+      case ChangePasswordIntent():
+        await _changePassword(intent.changePassword);
+    }
+  }
+
+  Future<void> _changePassword(
+    ChangePasswordRequestModel changePassword,
+  ) async {
+    if (state.changePassword.isLoading) return;
+
+    emit(
+      state.copyWith(
+        changePassword: state.changePassword.copyWith(
+          isLoading: true,
+          clearError: true,
+        ),
+      ),
+    );
+
+    final response = await _changePasswordUseCase.changePassword(
+      changePassword,
+    );
+    if (isClosed) return;
+
+    switch (response) {
+      case SuccessBaseResponse<void>():
+        emit(
+          state.copyWith(
+            changePassword: state.changePassword.copyWith(
+              isLoading: false,
+              clearError: true,
+            ),
+          ),
+        );
+      case ErrorBaseResponse<void>():
+        emit(
+          state.copyWith(
+            changePassword: state.changePassword.copyWith(
+              isLoading: false,
+              errMsg: response.errMessage,
+            ),
+          ),
+        );
     }
   }
 
@@ -89,7 +134,6 @@ class ProfileCubit extends Cubit<ProfileStates> {
             logout: state.logout.copyWith(isLoading: false, clearError: true),
           ),
         );
-        _clearToken();
       case ErrorBaseResponse<void>():
         emit(
           state.copyWith(
@@ -100,12 +144,6 @@ class ProfileCubit extends Cubit<ProfileStates> {
           ),
         );
     }
-  }
-
-  Future<void> _clearToken() async {
-    final FlutterSecureStorage storage = FlutterSecureStorage();
-    await storage.delete(key: StorageKeys.token);
-    await storage.delete(key: StorageKeys.rememberMe);
   }
 
   Future<void> _updateProfile(ProfileData profileData) async {

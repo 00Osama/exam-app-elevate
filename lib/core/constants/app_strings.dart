@@ -79,8 +79,8 @@ abstract class AppStrings {
       'Please enter the verification code sent to your email';
   static const String verificationCodeRequired = 'Enter the 4-digit code';
   static const String verificationCodeLabel = 'Verification code';
-  static const String resetPasswordTitle = 'Reset Password';
-  static const String resetPasswordDescription =
+  static const String passwordFormTitle = 'Reset Password';
+  static const String passwordFormDescription =
       'Password must contain at least 6 characters, one uppercase letter, and one number';
   static const String newPassword = 'New Password';
   static const String confirmPasswordHint = 'Confirm your password';
@@ -106,4 +106,13 @@ abstract class AppStrings {
       'Are you sure you want to logout?';
   static const String logoutConfirm = 'Logout';
   static const String cancel = 'Cancel';
+  static const String noProfileData = 'No profile data';
+  static const String change = 'change ';
+  static const String profileUpdatedSuccessfully =
+      'Profile Updated Successfully';
+  static const String passwordUpdatedSuccessfully =
+      'Password Updated Successfully';
+  static const String changePassword = 'Change Password';
+  static const String currentPassword = 'Current Password';
+  static const String confirmNewPassword = 'Confirm New Password';
 }

@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:exam_app_elevate/Config/Constants/app_end_points.dart';
+import 'package:exam_app_elevate/features/profile/data/models/change_password_request_model.dart';
 import 'package:exam_app_elevate/features/profile/data/models/profile_data.dart';
+import 'package:exam_app_elevate/features/profile/data/models/user.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
@@ -16,9 +18,14 @@ abstract class ProfileApiClient {
   @GET(AppEndPoints.profileData)
   Future<ProfileData> getProfileData();
 
+  @PUT(AppEndPoints.editProfile)
+  Future<ProfileData> updateProfile(@Body() User profileData);
+
   @GET(AppEndPoints.logout)
   Future<void> logout();
 
-  @PUT(AppEndPoints.editProfile)
-  Future<ProfileData> updateProfile(@Body() ProfileData profileData);
+  @PATCH(AppEndPoints.changePassword)
+  Future<void> changePassword(
+    @Body() ChangePasswordRequestModel changePassword,
+  );
 }

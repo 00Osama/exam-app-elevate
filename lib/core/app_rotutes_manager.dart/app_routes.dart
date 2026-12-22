@@ -8,4 +8,5 @@ abstract class AppRoutes {
   static const String forgetPassword = '/forget-password';
   static const String verificationCode = '/forget-password/verification-code';
   static const String resetPassword = '/forget-password/reset-password';
+  static const String changePassword = '/change-password';
 }

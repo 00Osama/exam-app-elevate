@@ -1,4 +1,4 @@
-import 'package:exam_app_elevate/config/di/di.dart';
+import 'package:exam_app_elevate/Config/Di/di.dart';
 import 'package:exam_app_elevate/core/app_rotutes_manager.dart/app_routes.dart';
 import 'package:exam_app_elevate/core/widgets/empty_view.dart';
 import 'package:exam_app_elevate/core/widgets/error_view.dart';
@@ -71,7 +71,7 @@ class SubjectExamsView extends StatelessWidget {
                     onTap: () => Navigator.pushNamed(
                       context,
                       AppRoutes.startExam,
-                      // The exam data does not have the subject name, so we send it with the exam as record 
+                      // The exam data does not have the subject name, so we send it with the exam as record
                       arguments: (subjectName: subject.name, exam: exam),
                     ),
                   );

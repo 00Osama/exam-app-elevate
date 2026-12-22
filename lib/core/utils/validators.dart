@@ -1,7 +1,7 @@
 import 'package:exam_app_elevate/core/constants/app_strings.dart';
 
 abstract class AppValidators {
-  static final RegExp _usernameRegex = RegExp(r'^[A-Za-z0-9_]{3,20}$');
+  static final RegExp _usernameRegex = RegExp(r'^[A-Za-z0-9]{3,20}$');
   static final RegExp _nameRegex = RegExp(
     r"^[A-Za-z\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+(?:[ '-][A-Za-z\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+)*$",
   );
