@@ -1,21 +1,21 @@
-import 'dart:developer';
-
 import 'package:exam_app_elevate/Config/base_response/base_response.dart';
-import 'package:exam_app_elevate/core/constants/app_storage_keys.dart';
-import 'package:exam_app_elevate/features/profile/data/data_source/profile_remote_data_source.dart';
+import 'package:exam_app_elevate/features/profile/data/data_source/local/profile_loca_data_source.dart';
+import 'package:exam_app_elevate/features/profile/data/data_source/remote/profile_remote_data_source.dart';
+import 'package:exam_app_elevate/features/profile/data/models/change_password_new_token_response.dart';
 import 'package:exam_app_elevate/features/profile/data/models/change_password_request_model.dart';
 import 'package:exam_app_elevate/features/profile/data/models/profile_data.dart';
 import 'package:exam_app_elevate/features/profile/domain/entity/profile_entity.dart';
 import 'package:exam_app_elevate/features/profile/domain/repos/profile_repo.dart';
-import 'package:exam_app_elevate/features/auth/login/data/data_sources/local/sign_in_local_data_source.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
 
 @Injectable(as: ProfileRepo)
 class ProfileDataRepoImpl implements ProfileRepo {
-  ProfileDataRepoImpl(this.profileRemoteDataSource, this.signInLocalDataSource);
+  ProfileDataRepoImpl(
+    this.profileRemoteDataSource,
+    this.profileLocalDataSource,
+  );
   final ProfileRemoteDataSource profileRemoteDataSource;
-  final SignInLocalDataSource signInLocalDataSource;
+  final ProfileLocalDataSource profileLocalDataSource;
 
   @override
   Future<BaseResponse<ProfileEntity>> getProfileData() async {
@@ -37,24 +37,32 @@ class ProfileDataRepoImpl implements ProfileRepo {
     final response = await profileRemoteDataSource.logout();
     switch (response) {
       case SuccessBaseResponse<void>():
-        await _clearToken();
+        await profileLocalDataSource.clearToken();
+        await profileLocalDataSource.clearRememberMe();
         return SuccessBaseResponse<void>(data: null);
       case ErrorBaseResponse<void>():
         return ErrorBaseResponse<void>.fromErrorMsg(response.errMessage);
     }
   }
 
-  Future<void> _clearToken() async {
-    final FlutterSecureStorage storage = FlutterSecureStorage();
-    await storage.delete(key: StorageKeys.token);
-    await storage.delete(key: StorageKeys.rememberMe);
-  }
-
   @override
-  Future<BaseResponse<void>> changePassword(
+  Future<BaseResponse<ChangePasswordNewTokenResponse>> changePassword(
     ChangePasswordRequestModel changePassword,
-  ) {
-    return profileRemoteDataSource.changePassword(changePassword);
+  ) async {
+    final response = await profileRemoteDataSource.changePassword(
+      changePassword,
+    );
+    switch (response) {
+      case SuccessBaseResponse<ChangePasswordNewTokenResponse>():
+        profileLocalDataSource.updateToken(response.data.token);
+        return SuccessBaseResponse<ChangePasswordNewTokenResponse>(
+          data: response.data,
+        );
+      case ErrorBaseResponse<ChangePasswordNewTokenResponse>():
+        return ErrorBaseResponse<ChangePasswordNewTokenResponse>.fromErrorMsg(
+          response.errMessage,
+        );
+    }
   }
 
   @override
@@ -64,8 +72,6 @@ class ProfileDataRepoImpl implements ProfileRepo {
     final response = await profileRemoteDataSource.updateProfile(
       newProfileData.user,
     );
-
-    log('updateProfile response: $response');
 
     switch (response) {
       case SuccessBaseResponse<ProfileData>():
